@@ -1,0 +1,863 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interactive Live Demo — ClearFresh for Confluence Cloud</title>
+  <meta name="description" content="Try ClearFresh live in your browser: Space Freshness Audit Dashboard, Confluence Page Byline, 1-Click Mark as Reviewed, Daily Reminder Digest, and CSV export.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    body { background: #f4f5f7; }
+    .demo-shell { max-width: 1220px; margin: 20px auto 48px; padding: 0 20px; }
+    .demo-banner {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+      background: #ffffff; border: 1px solid var(--border); border-radius: 8px;
+      padding: 12px 16px; margin-bottom: 16px;
+    }
+    .demo-banner-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .view-tabs { display: inline-flex; background: #f1f2f4; padding: 3px; border-radius: 6px; gap: 2px; }
+    .view-tab {
+      border: 0; background: transparent; padding: 6px 12px; border-radius: 5px;
+      font-size: 13px; font-weight: 600; color: var(--text-secondary); cursor: pointer; font-family: inherit;
+    }
+    .view-tab.active { background: #ffffff; color: var(--accent); box-shadow: 0 1px 2px rgba(9,30,66,0.12); }
+
+    /* Confluence App Frame */
+    .conf-frame {
+      display: grid; grid-template-columns: 224px 1fr;
+      background: #ffffff; border: 1px solid var(--border); border-radius: 8px;
+      overflow: hidden; min-height: 640px; box-shadow: 0 1px 3px rgba(9,30,66,0.06);
+    }
+    .conf-sidebar {
+      background: #f7f8f9; border-right: 1px solid var(--border);
+      padding: 16px 12px; display: flex; flex-direction: column; gap: 14px;
+    }
+    .space-switcher {
+      display: flex; align-items: center; gap: 10px; padding: 6px 8px;
+      border-radius: 6px; background: #ffffff; border: 1px solid var(--border);
+    }
+    .space-avatar {
+      width: 28px; height: 28px; border-radius: 6px; background: var(--accent); color: #fff;
+      display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; flex-shrink: 0;
+    }
+    .space-select {
+      border: 0; background: transparent; font-size: 13px; font-weight: 700; color: var(--text);
+      width: 100%; font-family: inherit; cursor: pointer; outline: none;
+    }
+    .side-section-label {
+      font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
+      color: var(--text-muted); padding: 0 8px;
+    }
+    .side-nav { display: flex; flex-direction: column; gap: 2px; }
+    .side-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 7px 10px; border-radius: 5px; font-size: 13px; font-weight: 500;
+      color: var(--text-secondary); cursor: pointer; border: 0; background: transparent;
+      text-align: left; font-family: inherit; width: 100%;
+    }
+    .side-item:hover { background: #ebecf0; color: var(--text); }
+    .side-item.active { background: var(--accent-subtle); color: var(--accent); font-weight: 600; }
+    .side-pill {
+      font-size: 11px; font-weight: 700; padding: 1px 6px; border-radius: 999px;
+      background: var(--stale-bg); color: var(--stale-text);
+    }
+    .side-meta {
+      margin-top: auto; padding: 10px; border-radius: 6px; background: #ffffff;
+      border: 1px solid var(--border); font-size: 12px; color: var(--text-secondary);
+    }
+    .side-meta strong { color: var(--text); }
+
+    .conf-main { padding: 24px 28px; overflow-x: auto; }
+    .page-header-row {
+      display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between;
+      gap: 12px; margin-bottom: 18px;
+    }
+    .page-header-row h1 { font-size: 22px; margin: 0 0 4px; letter-spacing: -0.01em; }
+    .page-subtitle { margin: 0; font-size: 13px; color: var(--text-secondary); }
+    .header-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    /* KPI Row */
+    .kpi-grid {
+      display: grid; grid-template-columns: 1.4fr repeat(4, 1fr); gap: 12px; margin-bottom: 18px;
+    }
+    .kpi-card {
+      background: #ffffff; border: 1px solid var(--border); border-radius: 6px; padding: 12px 14px;
+    }
+    .kpi-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); }
+    .kpi-val { font-size: 24px; font-weight: 700; line-height: 1.2; margin-top: 4px; color: var(--text); }
+    .kpi-sub { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+    .health-bar { height: 6px; background: #ebecf0; border-radius: 999px; overflow: hidden; margin-top: 8px; }
+    .health-fill { height: 100%; background: #1f845a; transition: width 0.25s ease; }
+
+    /* Toolbar */
+    .toolbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; margin-bottom: 14px;
+    }
+    .pill-group { display: flex; flex-wrap: wrap; gap: 6px; }
+    .filter-pill {
+      border: 1px solid var(--border); background: #ffffff; color: var(--text-secondary);
+      padding: 5px 10px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      cursor: pointer; font-family: inherit;
+    }
+    .filter-pill.active { background: var(--accent-subtle); border-color: var(--accent); color: var(--accent); }
+    .toolbar-right { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .input-sm, .select-sm {
+      border: 1px solid var(--border); border-radius: 5px; padding: 6px 10px;
+      font-size: 13px; color: var(--text); background: #ffffff; font-family: inherit;
+    }
+    .input-sm { width: 200px; }
+
+    /* Table */
+    .audit-table { width: 100%; border-collapse: collapse; margin: 0; font-size: 13px; }
+    .audit-table th { padding: 8px 10px; font-size: 11px; }
+    .audit-table td { padding: 9px 10px; vertical-align: middle; }
+    .audit-table tr:hover td { background: #f7f8f9; }
+    .page-link-btn {
+      border: 0; background: transparent; padding: 0; color: var(--text); font-weight: 600;
+      font-size: 13px; text-align: left; cursor: pointer; font-family: inherit;
+    }
+    .page-link-btn:hover { color: var(--accent); text-decoration: underline; }
+    .sub-line { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+    .row-actions { display: flex; gap: 6px; justify-content: flex-end; }
+    .btn-xs {
+      padding: 4px 9px; border-radius: 4px; font-size: 12px; font-weight: 600;
+      border: 1px solid var(--border); background: #ffffff; color: var(--text);
+      cursor: pointer; font-family: inherit; white-space: nowrap;
+    }
+    .btn-xs.primary { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+    .btn-xs.primary:hover { background: var(--accent-hover); }
+    .btn-xs:hover { background: #f1f2f4; }
+
+    /* Confluence Page View */
+    .conf-breadcrumb { font-size: 12px; color: var(--text-muted); margin-bottom: 10px; }
+    .byline-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 12px 14px; border-radius: 6px; background: #f7f8f9; border: 1px solid var(--border);
+      margin: 14px 0 22px;
+    }
+    .byline-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-size: 13px; color: var(--text-secondary); }
+    .byline-meta strong { color: var(--text); }
+    .doc-body { max-width: 720px; }
+    .doc-body h2 { font-size: 18px; margin: 22px 0 8px; }
+    .doc-body p, .doc-body li { font-size: 14px; color: var(--text-secondary); }
+    .history-box {
+      margin-top: 24px; padding: 14px 16px; border: 1px solid var(--border); border-radius: 6px; background: #fafbfc;
+    }
+    .history-box h3 { margin: 0 0 8px; font-size: 14px; }
+    .history-item { font-size: 13px; color: var(--text-secondary); padding: 4px 0; border-bottom: 1px solid var(--border-subtle); }
+    .history-item:last-child { border-bottom: 0; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(9, 30, 66, 0.54);
+      display: none; align-items: center; justify-content: center; z-index: 50; padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: #ffffff; border-radius: 8px; width: 100%; max-width: 540px;
+      box-shadow: 0 12px 32px rgba(9, 30, 66, 0.28); overflow: hidden;
+    }
+    .modal-head {
+      padding: 16px 20px; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .modal-head h2 { margin: 0; font-size: 17px; }
+    .modal-body { padding: 18px 20px; max-height: 70vh; overflow-y: auto; }
+    .modal-foot {
+      padding: 12px 20px; border-top: 1px solid var(--border); background: #f7f8f9;
+      display: flex; justify-content: flex-end; gap: 8px;
+    }
+    .field { margin-bottom: 14px; }
+    .field label { display: block; font-size: 12px; font-weight: 700; color: var(--text-secondary); margin-bottom: 5px; }
+    .field input, .field select, .field textarea {
+      width: 100%; border: 1px solid var(--border); border-radius: 5px; padding: 8px 10px;
+      font-size: 14px; font-family: inherit; color: var(--text);
+    }
+    .digest-card {
+      border: 1px solid var(--border); border-radius: 6px; padding: 12px 14px; margin-bottom: 12px; background: #fafbfc;
+    }
+    .digest-card h3 { margin: 0 0 6px; font-size: 14px; display: flex; justify-content: space-between; align-items: center; }
+    .digest-list { margin: 0; padding-left: 18px; font-size: 13px; color: var(--text-secondary); }
+    .toast {
+      position: fixed; bottom: 20px; right: 20px; background: #172b4d; color: #ffffff;
+      padding: 10px 16px; border-radius: 6px; font-size: 13px; font-weight: 500;
+      box-shadow: 0 6px 18px rgba(9, 30, 66, 0.25); opacity: 0; pointer-events: none; transition: opacity 0.2s;
+      z-index: 60;
+    }
+    .toast.show { opacity: 1; }
+    @media (max-width: 900px) {
+      .conf-frame { grid-template-columns: 1fr; }
+      .conf-sidebar { border-right: 0; border-bottom: 1px solid var(--border); }
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">CF</span>
+        <span>ClearFresh</span>
+        <span class="brand-sep">/</span>
+        <span class="brand-sub">Interactive Demo</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="index.html">Overview</a>
+        <a href="demo.html" aria-current="page">Live Demo</a>
+        <a href="docs.html">Docs</a>
+        <a href="security.html">Security</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="support.html">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="demo-shell">
+    <div class="demo-banner">
+      <div class="demo-banner-left">
+        <span class="badge">Live Client-Side Sandbox</span>
+        <div class="view-tabs" role="tablist">
+          <button class="view-tab active" id="tab-dashboard" type="button">Space Freshness Audit</button>
+          <button class="view-tab" id="tab-page" type="button">Confluence Page Byline</button>
+        </div>
+      </div>
+      <div style="display:flex; gap:8px; align-items:center;">
+        <span style="font-size:12px; color:var(--text-muted);">Simulated date: <strong>2026-12-23</strong></span>
+        <button class="btn sm" id="btn-reset" type="button">Reset Demo Data</button>
+      </div>
+    </div>
+
+    <div class="conf-frame">
+      <aside class="conf-sidebar">
+        <div class="space-switcher">
+          <div class="space-avatar" id="space-avatar">ALL</div>
+          <select class="space-select" id="space-select" aria-label="Select Confluence Space">
+            <option value="ALL">All Spaces (18)</option>
+            <option value="ENG">ENG — Engineering</option>
+            <option value="SEC">SEC — Security</option>
+            <option value="OPS">OPS — Operations</option>
+          </select>
+        </div>
+
+        <div>
+          <div class="side-section-label">ClearFresh App</div>
+          <div class="side-nav">
+            <button class="side-item active" id="nav-audit" type="button">
+              <span>Freshness Audit</span>
+              <span class="side-pill" id="nav-stale-badge">0</span>
+            </button>
+            <button class="side-item" id="nav-page" type="button">
+              <span>Page Byline View</span>
+            </button>
+            <button class="side-item" id="nav-reminders" type="button">
+              <span>Daily Reminders</span>
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <div class="side-section-label">Quick Pages</div>
+          <div class="side-nav" id="quick-pages-nav"></div>
+        </div>
+
+        <div class="side-meta">
+          <strong>Runs on Atlassian</strong><br>
+          Due Soon window: <strong>14 days</strong><br>
+          Reminder cooldown: <strong>7 days</strong>
+        </div>
+      </aside>
+
+      <section class="conf-main" id="view-dashboard">
+        <div class="page-header-row">
+          <div>
+            <h1 id="dash-title">Space Freshness Audit — All Spaces</h1>
+            <p class="page-subtitle">Track page owners, review intervals, and stale Confluence pages without manual spreadsheets.</p>
+          </div>
+          <div class="header-actions">
+            <button class="btn sm" id="btn-open-reminders" type="button">Daily Reminder Digest</button>
+            <button class="btn sm" id="btn-export-csv" type="button">Export CSV</button>
+            <button class="btn sm primary" id="btn-bulk-review" type="button">Mark Selected Reviewed</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Space Health Score</div>
+            <div class="kpi-val" id="kpi-health">0%</div>
+            <div class="health-bar"><div class="health-fill" id="kpi-health-bar" style="width:0%"></div></div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Fresh</div>
+            <div class="kpi-val" id="kpi-fresh" style="color:var(--fresh-text)">0</div>
+            <div class="kpi-sub">Up to date</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Due Soon</div>
+            <div class="kpi-val" id="kpi-due" style="color:var(--due-text)">0</div>
+            <div class="kpi-sub">Within 14 days</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Stale</div>
+            <div class="kpi-val" id="kpi-stale" style="color:var(--stale-text)">0</div>
+            <div class="kpi-sub" id="kpi-overdue-avg">Avg 0d overdue</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Unassigned</div>
+            <div class="kpi-val" id="kpi-unassigned" style="color:var(--unassigned-text)">0</div>
+            <div class="kpi-sub">Needs owner</div>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <div class="pill-group" id="status-pills">
+            <button class="filter-pill active" data-status="ALL" type="button">All</button>
+            <button class="filter-pill" data-status="STALE" type="button">Stale</button>
+            <button class="filter-pill" data-status="DUE_SOON" type="button">Due Soon</button>
+            <button class="filter-pill" data-status="UNASSIGNED" type="button">Unassigned</button>
+            <button class="filter-pill" data-status="FRESH" type="button">Fresh</button>
+          </div>
+          <div class="toolbar-right">
+            <select class="select-sm" id="owner-filter" aria-label="Filter by owner">
+              <option value="ALL">All owners</option>
+            </select>
+            <input class="input-sm" id="search-input" type="search" placeholder="Search title or owner...">
+          </div>
+        </div>
+
+        <table class="audit-table">
+          <thead>
+            <tr>
+              <th style="width:28px"><input type="checkbox" id="check-all" aria-label="Select all visible pages"></th>
+              <th>Page</th>
+              <th>Status</th>
+              <th>Owner</th>
+              <th>Interval</th>
+              <th>Next Review</th>
+              <th style="text-align:right">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="audit-tbody"></tbody>
+        </table>
+      </section>
+
+      <section class="conf-main" id="view-page" style="display:none">
+        <div class="conf-breadcrumb" id="pv-breadcrumb">ENG / Runbooks</div>
+        <h1 style="font-size:26px; margin:0 0 6px;" id="pv-title">Production Incident Escalation Runbook</h1>
+
+        <div class="byline-bar">
+          <div class="byline-meta">
+            <span id="pv-lozenge"></span>
+            <span>Owner: <strong id="pv-owner">Sofia Mendes</strong></span>
+            <span>Interval: <strong id="pv-interval">90 days</strong></span>
+            <span>Next review: <strong id="pv-next">2026-12-05</strong> (<span id="pv-days">18d overdue</span>)</span>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn sm" id="pv-edit-btn" type="button">Edit Owner &amp; Interval</button>
+            <button class="btn sm primary" id="pv-review-btn" type="button">Mark as Reviewed</button>
+          </div>
+        </div>
+
+        <div class="doc-body">
+          <p id="pv-summary"></p>
+          <h2>1. Scope &amp; Ownership</h2>
+          <p>This Confluence document is actively governed by ClearFresh. The assigned page owner receives a deduplicated daily reminder digest whenever the page enters the 14-day Due Soon window or becomes Stale.</p>
+          <h2>2. Verification Checklist Before Clicking "Mark as Reviewed"</h2>
+          <ul>
+            <li>Confirm all links, service endpoints, and on-call escalation aliases are current.</li>
+            <li>Verify screenshots and CLI commands reflect the latest production release.</li>
+            <li>Click <strong>Mark as Reviewed</strong> in the ClearFresh byline to log today's verification and schedule the next review cycle.</li>
+          </ul>
+          <div class="history-box">
+            <h3>Review History</h3>
+            <div id="pv-history"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Edit Owner & Interval Modal -->
+  <div class="modal-backdrop" id="edit-modal" role="dialog" aria-modal="true" aria-labelledby="edit-modal-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="edit-modal-title">Edit Owner &amp; Review Interval</h2>
+        <button class="btn-xs" id="edit-close" type="button">Close</button>
+      </div>
+      <div class="modal-body">
+        <p style="margin:0 0 14px; font-size:13px; color:var(--text-secondary);" id="edit-page-name"></p>
+        <div class="field">
+          <label for="edit-owner">Page Owner</label>
+          <select id="edit-owner">
+            <option value="">Unassigned</option>
+            <option value="Sofia Mendes">Sofia Mendes (Platform Lead)</option>
+            <option value="Diogo Ferreira">Diogo Ferreira (Security)</option>
+            <option value="Inês Almeida">Inês Almeida (SRE)</option>
+            <option value="Tiago Costa">Tiago Costa (Operations)</option>
+            <option value="Clara Ribeiro">Clara Ribeiro (People Ops)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="edit-interval">Review Interval</label>
+          <select id="edit-interval">
+            <option value="30">Every 30 days (Monthly)</option>
+            <option value="60">Every 60 days</option>
+            <option value="90">Every 90 days (Quarterly)</option>
+            <option value="180">Every 180 days (Biannual)</option>
+            <option value="365">Every 365 days (Annual)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="edit-note">Optional Review Note</label>
+          <input id="edit-note" type="text" placeholder="e.g. Verified escalation matrix for Q1 2027">
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn sm" id="edit-save" type="button">Save Owner &amp; Interval</button>
+        <button class="btn sm primary" id="edit-save-review" type="button">Save &amp; Mark Reviewed</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Daily Reminder Digest Modal -->
+  <div class="modal-backdrop" id="reminders-modal" role="dialog" aria-modal="true" aria-labelledby="rem-modal-title">
+    <div class="modal-card" style="max-width:640px;">
+      <div class="modal-head">
+        <h2 id="rem-modal-title">Daily Review Reminder Digests (Preview)</h2>
+        <button class="btn-xs" id="rem-close" type="button">Close</button>
+      </div>
+      <div class="modal-body" id="rem-body"></div>
+      <div class="modal-foot">
+        <button class="btn sm primary" id="rem-ok" type="button">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const NOW_DATE = "2026-12-23";
+      const DUE_SOON_WINDOW = 14;
+      const STORAGE_KEY = "clearfresh_demo_v1";
+
+      const SEED_PAGES = [
+        { id: "40101", title: "Production Incident Escalation Runbook", space: "ENG", owner: "Sofia Mendes", interval: 90, lastReviewed: "2026-09-06", updated: "2026-11-12", summary: "Step-by-step P1/P2 escalation path, PagerDuty rotation links, and post-mortem SLA targets.", history: [{ date: "2026-09-06", by: "Sofia Mendes", note: "Updated EU-West failover numbers" }] },
+        { id: "40102", title: "PostgreSQL Failover & PITR Procedure", space: "ENG", owner: "Inês Almeida", interval: 90, lastReviewed: "2026-08-20", updated: "2026-08-20", summary: "Primary-to-replica promotion checklist and point-in-time recovery verification commands.", history: [{ date: "2026-08-20", by: "Inês Almeida", note: "Tested on staging cluster" }] },
+        { id: "40103", title: "Zero-Downtime Deployment Playbook", space: "ENG", owner: "Sofia Mendes", interval: 60, lastReviewed: "2026-10-30", updated: "2026-12-01", summary: "Blue/green traffic shifting, canary metrics thresholds, and automated rollback triggers.", history: [{ date: "2026-10-30", by: "Sofia Mendes", note: "Added canary latency check" }] },
+        { id: "40104", title: "API Rate Limiting & Quotas Spec", space: "ENG", owner: "Inês Almeida", interval: 180, lastReviewed: "2026-08-15", updated: "2026-10-10", summary: "Public API burst limits, retry-after headers, and enterprise quota override rules.", history: [{ date: "2026-08-15", by: "Inês Almeida", note: "Verified v2 endpoints" }] },
+        { id: "40105", title: "Local Docker Dev Environment Setup", space: "ENG", owner: null, interval: null, lastReviewed: null, updated: "2026-06-14", summary: "Bootstrap instructions for running backend services and seed databases locally.", history: [] },
+        { id: "40106", title: "Observability & Alerting Standards", space: "ENG", owner: "Sofia Mendes", interval: 90, lastReviewed: "2026-11-18", updated: "2026-11-18", summary: "Structured logging fields, SLO burn-rate alerts, and dashboard naming conventions.", history: [{ date: "2026-11-18", by: "Sofia Mendes", note: "Aligned with OpenTelemetry 1.x" }] },
+
+        { id: "40201", title: "SOC 2 Access Control & Offboarding SOP", space: "SEC", owner: "Diogo Ferreira", interval: 90, lastReviewed: "2026-08-10", updated: "2026-09-02", summary: "Mandatory 24-hour deprovisioning checklist for SSO, GitHub, AWS, and Confluence.", history: [{ date: "2026-08-10", by: "Diogo Ferreira", note: "Q3 access review complete" }] },
+        { id: "40202", title: "Vulnerability Triage & Patching SLAs", space: "SEC", owner: "Diogo Ferreira", interval: 60, lastReviewed: "2026-10-28", updated: "2026-11-29", summary: "CVSS severity response windows: Critical (24h), High (7d), Medium (30d).", history: [{ date: "2026-10-28", by: "Diogo Ferreira", note: "Confirmed scanner feeds" }] },
+        { id: "40203", title: "Key Rotation & Secrets Management Policy", space: "SEC", owner: "Inês Almeida", interval: 90, lastReviewed: "2026-10-15", updated: "2026-10-15", summary: "KMS rotation intervals, break-glass vault access, and CI secret scanning rules.", history: [{ date: "2026-10-15", by: "Inês Almeida", note: "Quarterly audit passed" }] },
+        { id: "40204", title: "Vendor Security Questionnaire Playbook", space: "SEC", owner: "Diogo Ferreira", interval: 180, lastReviewed: "2026-09-01", updated: "2026-09-01", summary: "Approved answers for customer SIG-Lite, CAIQ, and GDPR DPA inquiries.", history: [{ date: "2026-09-01", by: "Diogo Ferreira", note: "Updated subprocessor list" }] },
+        { id: "40205", title: "Data Breach Notification Protocol", space: "SEC", owner: "Diogo Ferreira", interval: 365, lastReviewed: "2026-02-10", updated: "2026-02-10", summary: "72-hour regulatory notification workflow and legal counsel contact tree.", history: [{ date: "2026-02-10", by: "Diogo Ferreira", note: "Annual tabletop review" }] },
+        { id: "40206", title: "Legacy VPN Client Setup Guide", space: "SEC", owner: null, interval: null, lastReviewed: null, updated: "2025-11-04", summary: "Client certificate instructions for legacy WireGuard profiles.", history: [] },
+
+        { id: "40301", title: "Enterprise Customer Onboarding Runbook", space: "OPS", owner: "Tiago Costa", interval: 90, lastReviewed: "2026-09-01", updated: "2026-09-15", summary: "Kickoff checklist, SSO provisioning steps, and 30-day implementation milestones.", history: [{ date: "2026-09-01", by: "Tiago Costa", note: "Added SAML troubleshooting" }] },
+        { id: "40302", title: "Billing Escalations & Credit Note SOP", space: "OPS", owner: "Tiago Costa", interval: 60, lastReviewed: "2026-11-02", updated: "2026-11-02", summary: "Approval thresholds for invoice adjustments, VAT ID updates, and refunds.", history: [{ date: "2026-11-02", by: "Tiago Costa", note: "Updated EU VAT rules" }] },
+        { id: "40303", title: "New Hire First-Week IT & Tools Checklist", space: "OPS", owner: "Clara Ribeiro", interval: 90, lastReviewed: "2026-11-10", updated: "2026-11-10", summary: "Laptop provisioning, Confluence space access, and security training links.", history: [{ date: "2026-11-10", by: "Clara Ribeiro", note: "Verified Slack channels" }] },
+        { id: "40304", title: "Quarterly Business Review (QBR) Template", space: "OPS", owner: "Tiago Costa", interval: 180, lastReviewed: "2026-09-20", updated: "2026-09-20", summary: "Standard agenda, adoption KPIs, and renewal risk scorecard.", history: [{ date: "2026-09-20", by: "Tiago Costa", note: "Refreshed KPI slides" }] },
+        { id: "40305", title: "Remote Equipment & Home Office Policy", space: "OPS", owner: "Clara Ribeiro", interval: 365, lastReviewed: "2026-01-15", updated: "2026-01-15", summary: "Hardware refresh cycles, stipend eligibility, and return shipping process.", history: [{ date: "2026-01-15", by: "Clara Ribeiro", note: "2026 policy published" }] },
+        { id: "40306", title: "Office Visitor Wi-Fi & Access Badges", space: "OPS", owner: null, interval: null, lastReviewed: null, updated: "2026-04-22", summary: "Guest network instructions and front-desk badge sign-in.", history: [] }
+      ];
+
+      function parseUtc(dateStr) {
+        const [y, m, d] = dateStr.split("-").map(Number);
+        return Date.UTC(y, m - 1, d);
+      }
+      function addDays(dateStr, days) {
+        const ms = parseUtc(dateStr) + days * 86400000;
+        return new Date(ms).toISOString().slice(0, 10);
+      }
+      function diffDays(fromStr, toStr) {
+        return Math.round((parseUtc(toStr) - parseUtc(fromStr)) / 86400000);
+      }
+      function classify(page) {
+        if (!page.owner || !page.interval || !page.lastReviewed) {
+          return { status: "UNASSIGNED", nextReview: null, daysRemaining: null };
+        }
+        const nextReview = addDays(page.lastReviewed, page.interval);
+        const daysRemaining = diffDays(NOW_DATE, nextReview);
+        if (daysRemaining < 0) return { status: "STALE", nextReview, daysRemaining };
+        if (daysRemaining <= DUE_SOON_WINDOW) return { status: "DUE_SOON", nextReview, daysRemaining };
+        return { status: "FRESH", nextReview, daysRemaining };
+      }
+
+      function loadPages() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) return JSON.parse(raw);
+        } catch (e) {}
+        return JSON.parse(JSON.stringify(SEED_PAGES));
+      }
+      function savePages() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(pages)); } catch (e) {}
+      }
+
+      let pages = loadPages();
+      let state = {
+        view: "dashboard",
+        space: "ALL",
+        status: "ALL",
+        owner: "ALL",
+        search: "",
+        activePageId: pages[0].id,
+        selectedIds: new Set(),
+        editingId: null
+      };
+
+      function showToast(msg) {
+        const t = document.getElementById("toast");
+        t.textContent = msg;
+        t.classList.add("show");
+        clearTimeout(t._timer);
+        t._timer = setTimeout(() => t.classList.remove("show"), 2600);
+      }
+
+      function lozengeHtml(status) {
+        if (status === "FRESH") return '<span class="lozenge fresh">Fresh</span>';
+        if (status === "DUE_SOON") return '<span class="lozenge due">Due Soon</span>';
+        if (status === "STALE") return '<span class="lozenge stale">Stale</span>';
+        return '<span class="lozenge unassigned">Unassigned</span>';
+      }
+
+      function daysLabel(days) {
+        if (days === null) return "No schedule";
+        if (days < 0) return Math.abs(days) + "d overdue";
+        if (days === 0) return "Due today";
+        return "In " + days + "d";
+      }
+
+      function escapeCsv(val) {
+        let s = val === null || val === undefined ? "" : String(val);
+        if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+        if (/[",\r\n]/.test(s)) return '"' + s.replace(/"/g, '""') + '"';
+        return s;
+      }
+
+      function markReviewed(id, note) {
+        const p = pages.find(x => x.id === id);
+        if (!p) return;
+        if (!p.owner) p.owner = "Sofia Mendes";
+        if (!p.interval) p.interval = 90;
+        p.lastReviewed = NOW_DATE;
+        p.history.unshift({ date: NOW_DATE, by: p.owner, note: note || "Marked as reviewed in ClearFresh" });
+        savePages();
+      }
+
+      function getSpacePages() {
+        return state.space === "ALL" ? pages : pages.filter(p => p.space === state.space);
+      }
+
+      function render() {
+        const spacePages = getSpacePages();
+        const evaluated = spacePages.map(p => ({ page: p, ...classify(p) }));
+
+        // KPIs
+        let fresh = 0, due = 0, stale = 0, unassigned = 0, overdueSum = 0;
+        evaluated.forEach(e => {
+          if (e.status === "FRESH") fresh++;
+          else if (e.status === "DUE_SOON") due++;
+          else if (e.status === "STALE") { stale++; overdueSum += Math.abs(e.daysRemaining); }
+          else unassigned++;
+        });
+        const total = evaluated.length;
+        const score = total === 0 ? 100 : Math.round((fresh / total) * 100);
+        const avgOverdue = stale === 0 ? 0 : Math.round((overdueSum / stale) * 10) / 10;
+
+        document.getElementById("kpi-health").textContent = score + "%";
+        document.getElementById("kpi-health-bar").style.width = score + "%";
+        document.getElementById("kpi-fresh").textContent = String(fresh);
+        document.getElementById("kpi-due").textContent = String(due);
+        document.getElementById("kpi-stale").textContent = String(stale);
+        document.getElementById("kpi-overdue-avg").textContent = stale ? ("Avg " + avgOverdue + "d overdue") : "No overdue pages";
+        document.getElementById("kpi-unassigned").textContent = String(unassigned);
+        document.getElementById("nav-stale-badge").textContent = String(stale);
+        document.getElementById("space-avatar").textContent = state.space;
+
+        const spaceNames = { ALL: "All Spaces", ENG: "ENG — Engineering", SEC: "SEC — Security", OPS: "OPS — Operations" };
+        document.getElementById("dash-title").textContent = "Space Freshness Audit — " + (spaceNames[state.space] || state.space);
+
+        // Owner dropdown
+        const ownerSel = document.getElementById("owner-filter");
+        const owners = Array.from(new Set(spacePages.map(p => p.owner).filter(Boolean))).sort();
+        const prevOwner = state.owner;
+        ownerSel.innerHTML = '<option value="ALL">All owners</option><option value="UNASSIGNED">Unassigned only</option>' +
+          owners.map(o => '<option value="' + o + '">' + o + '</option>').join("");
+        ownerSel.value = owners.includes(prevOwner) || prevOwner === "UNASSIGNED" ? prevOwner : "ALL";
+        state.owner = ownerSel.value;
+
+        // Filter & urgency sort
+        const prio = { STALE: 0, DUE_SOON: 1, UNASSIGNED: 2, FRESH: 3 };
+        const q = state.search.trim().toLowerCase();
+        const visible = evaluated.filter(e => {
+          if (state.status !== "ALL" && e.status !== state.status) return false;
+          if (state.owner === "UNASSIGNED" && e.page.owner !== null) return false;
+          if (state.owner !== "ALL" && state.owner !== "UNASSIGNED" && e.page.owner !== state.owner) return false;
+          if (q && !(e.page.title + " " + e.page.space + " " + (e.page.owner || "")).toLowerCase().includes(q)) return false;
+          return true;
+        }).sort((a, b) => {
+          if (prio[a.status] !== prio[b.status]) return prio[a.status] - prio[b.status];
+          if (a.daysRemaining !== null && b.daysRemaining !== null && a.daysRemaining !== b.daysRemaining) {
+            return a.daysRemaining - b.daysRemaining;
+          }
+          return a.page.title.localeCompare(b.page.title);
+        });
+
+        // Table rows
+        const tbody = document.getElementById("audit-tbody");
+        if (visible.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; padding:28px; color:var(--text-muted);">No pages match the current filters.</td></tr>';
+        } else {
+          tbody.innerHTML = visible.map(({ page, status, nextReview, daysRemaining }) => {
+            const checked = state.selectedIds.has(page.id) ? "checked" : "";
+            return '<tr>' +
+              '<td><input type="checkbox" class="row-check" data-id="' + page.id + '" ' + checked + '></td>' +
+              '<td><button class="page-link-btn" data-open="' + page.id + '" type="button">' + page.title + '</button>' +
+              '<div class="sub-line">' + page.space + ' · Updated ' + page.updated + '</div></td>' +
+              '<td>' + lozengeHtml(status) + '</td>' +
+              '<td>' + (page.owner || '<span style="color:var(--text-muted)">Unassigned</span>') + '</td>' +
+              '<td>' + (page.interval ? (page.interval + 'd') : '—') + '</td>' +
+              '<td><div>' + (nextReview || '—') + '</div><div class="sub-line">' + daysLabel(daysRemaining) + '</div></td>' +
+              '<td><div class="row-actions">' +
+                '<button class="btn-xs" data-edit="' + page.id + '" type="button">Edit</button>' +
+                '<button class="btn-xs primary" data-review="' + page.id + '" type="button">Mark Reviewed</button>' +
+              '</div></td>' +
+            '</tr>';
+          }).join("");
+        }
+
+        // Quick pages sidebar
+        const quickNav = document.getElementById("quick-pages-nav");
+        quickNav.innerHTML = evaluated.slice(0, 5).map(({ page }) => {
+          const act = state.view === "page" && state.activePageId === page.id ? " active" : "";
+          return '<button class="side-item' + act + '" data-open="' + page.id + '" type="button">' +
+            '<span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">' + page.title + '</span></button>';
+        }).join("");
+
+        // Page Byline View
+        const activePage = pages.find(p => p.id === state.activePageId) || pages[0];
+        const info = classify(activePage);
+        document.getElementById("pv-breadcrumb").textContent = activePage.space + " / Documentation / Page #" + activePage.id;
+        document.getElementById("pv-title").textContent = activePage.title;
+        document.getElementById("pv-lozenge").innerHTML = lozengeHtml(info.status);
+        document.getElementById("pv-owner").textContent = activePage.owner || "Unassigned";
+        document.getElementById("pv-interval").textContent = activePage.interval ? (activePage.interval + " days") : "Not set";
+        document.getElementById("pv-next").textContent = info.nextReview || "—";
+        document.getElementById("pv-days").textContent = daysLabel(info.daysRemaining);
+        document.getElementById("pv-summary").textContent = activePage.summary;
+        const histEl = document.getElementById("pv-history");
+        histEl.innerHTML = activePage.history.length
+          ? activePage.history.map(h => '<div class="history-item"><strong>' + h.date + '</strong> — ' + h.by + ': ' + h.note + '</div>').join("")
+          : '<div class="history-item">No reviews recorded yet.</div>';
+
+        // View toggle
+        const isDash = state.view === "dashboard";
+        document.getElementById("view-dashboard").style.display = isDash ? "block" : "none";
+        document.getElementById("view-page").style.display = isDash ? "none" : "block";
+        document.getElementById("tab-dashboard").classList.toggle("active", isDash);
+        document.getElementById("tab-page").classList.toggle("active", !isDash);
+        document.getElementById("nav-audit").classList.toggle("active", isDash);
+        document.getElementById("nav-page").classList.toggle("active", !isDash);
+      }
+
+      function openEditModal(id) {
+        const p = pages.find(x => x.id === id);
+        if (!p) return;
+        state.editingId = id;
+        document.getElementById("edit-page-name").textContent = "[" + p.space + "] " + p.title;
+        document.getElementById("edit-owner").value = p.owner || "";
+        document.getElementById("edit-interval").value = String(p.interval || 90);
+        document.getElementById("edit-note").value = "";
+        document.getElementById("edit-modal").classList.add("open");
+      }
+
+      function openRemindersModal() {
+        const byOwner = new Map();
+        pages.forEach(p => {
+          const c = classify(p);
+          if ((c.status === "STALE" || c.status === "DUE_SOON") && p.owner) {
+            if (!byOwner.has(p.owner)) byOwner.set(p.owner, []);
+            byOwner.get(p.owner).push({ page: p, ...c });
+          }
+        });
+        const body = document.getElementById("rem-body");
+        if (byOwner.size === 0) {
+          body.innerHTML = '<p style="color:var(--fresh-text); font-weight:600;">All assigned pages are Fresh. Zero reminders queued for today.</p>';
+        } else {
+          let html = '<p style="margin:0 0 12px; font-size:13px; color:var(--text-secondary);">Grouped by page owner (7-day deduplication cooldown active). No duplicate emails or comments are sent on consecutive days.</p>';
+          byOwner.forEach((items, owner) => {
+            items.sort((a, b) => a.daysRemaining - b.daysRemaining);
+            const staleN = items.filter(i => i.status === "STALE").length;
+            const dueN = items.filter(i => i.status === "DUE_SOON").length;
+            html += '<div class="digest-card">' +
+              '<h3><span>' + owner + '</span><span>' +
+                (staleN ? '<span class="lozenge stale">' + staleN + ' Stale</span> ' : '') +
+                (dueN ? '<span class="lozenge due">' + dueN + ' Due Soon</span>' : '') +
+              '</span></h3>' +
+              '<ul class="digest-list">' +
+                items.map(i => '<li><strong>[' + i.page.space + '] ' + i.page.title + '</strong> — due ' + i.nextReview + ' (' + daysLabel(i.daysRemaining) + ')</li>').join("") +
+              '</ul></div>';
+          });
+          body.innerHTML = html;
+        }
+        document.getElementById("reminders-modal").classList.add("open");
+      }
+
+      function exportCsv() {
+        const rows = [["Page ID", "Title", "Space", "Status", "Owner", "Review Interval (Days)", "Last Reviewed", "Next Review Due", "Days Remaining", "Last Updated"]];
+        getSpacePages().forEach(p => {
+          const c = classify(p);
+          rows.push([p.id, p.title, p.space, c.status, p.owner || "Unassigned", p.interval || "", p.lastReviewed || "", c.nextReview || "", c.daysRemaining === null ? "" : c.daysRemaining, p.updated]);
+        });
+        const csv = rows.map(r => r.map(escapeCsv).join(",")).join("\r\n");
+        const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "clearfresh-audit-" + state.space.toLowerCase() + "-" + NOW_DATE + ".csv";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast("Exported " + (rows.length - 1) + " pages to CSV.");
+      }
+
+      // Event bindings
+      document.getElementById("tab-dashboard").addEventListener("click", () => { state.view = "dashboard"; render(); });
+      document.getElementById("tab-page").addEventListener("click", () => { state.view = "page"; render(); });
+      document.getElementById("nav-audit").addEventListener("click", () => { state.view = "dashboard"; render(); });
+      document.getElementById("nav-page").addEventListener("click", () => { state.view = "page"; render(); });
+      document.getElementById("nav-reminders").addEventListener("click", openRemindersModal);
+      document.getElementById("btn-open-reminders").addEventListener("click", openRemindersModal);
+      document.getElementById("btn-export-csv").addEventListener("click", exportCsv);
+
+      document.getElementById("space-select").addEventListener("change", e => {
+        state.space = e.target.value;
+        state.selectedIds.clear();
+        render();
+      });
+      document.getElementById("owner-filter").addEventListener("change", e => {
+        state.owner = e.target.value;
+        render();
+      });
+      document.getElementById("search-input").addEventListener("input", e => {
+        state.search = e.target.value;
+        render();
+      });
+      document.getElementById("status-pills").addEventListener("click", e => {
+        const btn = e.target.closest(".filter-pill");
+        if (!btn) return;
+        document.querySelectorAll(".filter-pill").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.status = btn.dataset.status;
+        render();
+      });
+
+      document.getElementById("check-all").addEventListener("change", e => {
+        document.querySelectorAll(".row-check").forEach(cb => {
+          cb.checked = e.target.checked;
+          if (e.target.checked) state.selectedIds.add(cb.dataset.id);
+          else state.selectedIds.delete(cb.dataset.id);
+        });
+      });
+
+      document.getElementById("btn-bulk-review").addEventListener("click", () => {
+        if (state.selectedIds.size === 0) {
+          showToast("Select at least one page checkbox first.");
+          return;
+        }
+        const count = state.selectedIds.size;
+        state.selectedIds.forEach(id => markReviewed(id, "Bulk reviewed from Space Audit"));
+        state.selectedIds.clear();
+        document.getElementById("check-all").checked = false;
+        render();
+        showToast("Marked " + count + " page(s) as reviewed.");
+      });
+
+      document.addEventListener("click", e => {
+        const openBtn = e.target.closest("[data-open]");
+        if (openBtn) {
+          state.activePageId = openBtn.dataset.open;
+          state.view = "page";
+          render();
+          return;
+        }
+        const revBtn = e.target.closest("[data-review]");
+        if (revBtn) {
+          markReviewed(revBtn.dataset.review);
+          render();
+          showToast("Marked as reviewed. Next review date updated.");
+          return;
+        }
+        const editBtn = e.target.closest("[data-edit]");
+        if (editBtn) {
+          openEditModal(editBtn.dataset.edit);
+          return;
+        }
+        if (e.target.classList.contains("row-check")) {
+          if (e.target.checked) state.selectedIds.add(e.target.dataset.id);
+          else state.selectedIds.delete(e.target.dataset.id);
+        }
+      });
+
+      document.getElementById("pv-review-btn").addEventListener("click", () => {
+        markReviewed(state.activePageId, "Verified from Confluence page byline");
+        render();
+        showToast("Page marked as reviewed.");
+      });
+      document.getElementById("pv-edit-btn").addEventListener("click", () => openEditModal(state.activePageId));
+
+      document.getElementById("edit-close").addEventListener("click", () => document.getElementById("edit-modal").classList.remove("open"));
+      document.getElementById("rem-close").addEventListener("click", () => document.getElementById("reminders-modal").classList.remove("open"));
+      document.getElementById("rem-ok").addEventListener("click", () => document.getElementById("reminders-modal").classList.remove("open"));
+
+      function applyEdit(andReview) {
+        const p = pages.find(x => x.id === state.editingId);
+        if (!p) return;
+        const owner = document.getElementById("edit-owner").value || null;
+        const interval = owner ? Number(document.getElementById("edit-interval").value) : null;
+        const note = document.getElementById("edit-note").value.trim();
+        p.owner = owner;
+        p.interval = interval;
+        if (owner && !p.lastReviewed) p.lastReviewed = NOW_DATE;
+        if (andReview && owner) {
+          markReviewed(p.id, note || "Updated owner and marked reviewed");
+        } else {
+          savePages();
+        }
+        document.getElementById("edit-modal").classList.remove("open");
+        render();
+        showToast(andReview ? "Saved & marked as reviewed." : "Owner and review interval saved.");
+      }
+
+      document.getElementById("edit-save").addEventListener("click", () => applyEdit(false));
+      document.getElementById("edit-save-review").addEventListener("click", () => applyEdit(true));
+
+      document.getElementById("btn-reset").addEventListener("click", () => {
+        localStorage.removeItem(STORAGE_KEY);
+        pages = JSON.parse(JSON.stringify(SEED_PAGES));
+        state.selectedIds.clear();
+        render();
+        showToast("Demo data reset.");
+      });
+
+      // Support query params for deterministic deep links / screenshots
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("view") === "page") state.view = "page";
+      if (params.get("space")) {
+        state.space = params.get("space");
+        document.getElementById("space-select").value = state.space;
+      }
+      render();
+      if (params.get("modal") === "edit") openEditModal(state.activePageId);
+      if (params.get("modal") === "reminders") openRemindersModal();
+    })();
+  </script>
+</body>
+</html>

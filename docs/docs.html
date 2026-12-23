@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Documentation — ClearFresh for Confluence Cloud</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">CF</span>
+        <span>ClearFresh</span>
+        <span class="brand-sep">/</span>
+        <span class="brand-sub">for Confluence Cloud</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="index.html">Overview</a>
+        <a href="demo.html">Live Demo</a>
+        <a href="docs.html" aria-current="page">Docs</a>
+        <a href="security.html">Security</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="support.html">Support</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container narrow">
+    <h1>ClearFresh Documentation</h1>
+    <p class="lead">Everything you need to configure page ownership, review intervals, and space freshness audits in under five minutes.</p>
+
+    <h2>1. Assign a Page Owner &amp; Review Interval</h2>
+    <p>Open any Confluence page and click <strong>ClearFresh</strong> in the page byline (or <strong>ClearFresh Review &amp; Owner</strong> from the page action menu). Choose the page owner and select a review cadence: <code>30</code>, <code>60</code>, <code>90</code>, <code>180</code>, or <code>365</code> days.</p>
+
+    <h2>2. Freshness Statuses Explained</h2>
+    <table>
+      <thead>
+        <tr><th>Status</th><th>Condition</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><span class="lozenge fresh">Fresh</span></td><td>Next review date is further away than the Due Soon warning window (default: 14 days).</td></tr>
+        <tr><td><span class="lozenge due">Due Soon</span></td><td>Next review date is today or within the configured Due Soon window (0–14 days).</td></tr>
+        <tr><td><span class="lozenge stale">Stale</span></td><td>Next review date has passed (overdue by 1 or more days).</td></tr>
+        <tr><td><span class="lozenge unassigned">Unassigned</span></td><td>No page owner or review interval has been configured yet.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>3. Mark as Reviewed (One Click)</h2>
+    <p>Click <strong>Mark as Reviewed</strong> in the page byline, the page action panel, or directly from the Space Freshness Audit table. ClearFresh records the reviewer, timestamp, page version, and optional note, resets the next review date using UTC calendar arithmetic, and clears any pending reminder cooldown markers.</p>
+
+    <h2>4. Space Freshness Audit &amp; CSV Export</h2>
+    <p>Open <strong>ClearFresh Audit</strong> in your Confluence Space sidebar to see the Space Health Score (% of tracked pages currently Fresh), filter by status or owner, run bulk reviews, or click <strong>Export CSV</strong> for a spreadsheet-safe audit report (with automatic formula-injection escaping).</p>
+
+    <h2>5. Daily Reminders &amp; Cooldowns</h2>
+    <p>In <strong>Confluence Settings → ClearFresh</strong>, configure the global default review interval, Due Soon warning window, and reminder cooldown (default: 7 days). ClearFresh runs a daily Forge scheduled trigger that groups Due Soon and Stale pages by owner without repeating reminders during the cooldown period. Escalation from <em>Due Soon</em> to <em>Stale</em> notifies on the next day automatically.</p>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>ClearFresh for Confluence Cloud · Built by Pedro Carvalho (Day in Portugal) · 100% Atlassian Forge (Runs on Atlassian)</span>
+      <div class="footer-links">
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="security.html">Security</a>
+        <a href="support.html">Support</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

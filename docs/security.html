@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Security &amp; Architecture — ClearFresh for Confluence Cloud</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">CF</span>
+        <span>ClearFresh</span>
+        <span class="brand-sep">/</span>
+        <span class="brand-sub">for Confluence Cloud</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="index.html">Overview</a>
+        <a href="demo.html">Live Demo</a>
+        <a href="docs.html">Docs</a>
+        <a href="security.html" aria-current="page">Security</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="support.html">Support</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container narrow">
+    <h1>Security &amp; Architecture</h1>
+    <p class="lead">ClearFresh is built 100% on Atlassian Forge (<strong>Runs on Atlassian</strong>) with zero external servers and zero network egress.</p>
+
+    <h2>Data Residency &amp; Zero Egress</h2>
+    <ul>
+      <li><strong>No external backend:</strong> All functions execute inside Atlassian's managed Forge runtime (<code>nodejs24.x</code>).</li>
+      <li><strong>Encrypted Forge Storage:</strong> Page ownership, review intervals, and review history are stored exclusively in Atlassian Forge Key-Value Storage (<code>storage:app</code>), scoped to your Confluence Cloud tenant.</li>
+      <li><strong>Zero egress permissions:</strong> <code>manifest.yml</code> declares no external fetch domains. No Confluence content or user data is ever transmitted outside Atlassian.</li>
+    </ul>
+
+    <h2>Minimal Permission Scopes</h2>
+    <table>
+      <thead>
+        <tr><th>Scope</th><th>Why ClearFresh needs it</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>read:page:confluence</code></td><td>Read page title, version number, and last-updated timestamp.</td></tr>
+        <tr><td><code>read:space:confluence</code></td><td>List spaces and associate pages with their space key.</td></tr>
+        <tr><td><code>read:confluence-user</code></td><td>Identify the current reviewer and display owner names.</td></tr>
+        <tr><td><code>read:confluence-content.summary</code></td><td>Load lightweight page metadata for the Space Freshness Audit.</td></tr>
+        <tr><td><code>write:confluence-content</code></td><td>Optional: post a polite footer reminder comment only when explicitly enabled by an admin.</td></tr>
+        <tr><td><code>storage:app</code></td><td>Persist review schedules, history, and reminder cooldown markers in Forge Storage.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Reporting a Security Issue</h2>
+    <p>To report a vulnerability or security question, email <a href="mailto:dayinportugal@gmail.com">dayinportugal@gmail.com</a>. We acknowledge reports within 2 business days.</p>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>ClearFresh for Confluence Cloud · Built by Pedro Carvalho (Day in Portugal) · 100% Atlassian Forge (Runs on Atlassian)</span>
+      <div class="footer-links">
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="security.html">Security</a>
+        <a href="support.html">Support</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

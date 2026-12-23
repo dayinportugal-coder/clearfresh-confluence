@@ -1,0 +1,29 @@
+{
+  "name": "clearfresh-confluence",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ClearFresh — Page Owners, Review Intervals, Stale Content Audit & Daily Reminders for Confluence Cloud (100% Atlassian Forge)",
+  "author": "Pedro Carvalho",
+  "license": "UNLICENSED",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint:forge": "forge lint",
+    "verify": "npm run typecheck && npm run test"
+  },
+  "dependencies": {
+    "@forge/api": "^6.1.0",
+    "@forge/bridge": "^4.5.0",
+    "@forge/kvs": "^1.0.0",
+    "@forge/react": "^11.2.0",
+    "@forge/resolver": "^1.6.10",
+    "react": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^18.3.12",
+    "typescript": "^5.7.2",
+    "vitest": "^3.0.0"
+  }
+}

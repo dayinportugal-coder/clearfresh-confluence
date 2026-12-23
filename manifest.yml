@@ -1,0 +1,70 @@
+modules:
+  confluence:globalSettings:
+    - key: clearfresh-global-settings
+      resource: global-settings-ui
+      render: native
+      resolver:
+        function: clearfresh-resolver
+      title: ClearFresh
+  confluence:spacePage:
+    - key: clearfresh-space-audit
+      resource: space-dashboard-ui
+      render: native
+      resolver:
+        function: clearfresh-resolver
+      title: ClearFresh Audit
+      route: clearfresh-audit
+  confluence:contentBylineItem:
+    - key: clearfresh-page-byline
+      resource: page-byline-ui
+      render: native
+      resolver:
+        function: clearfresh-resolver
+      title: ClearFresh
+      tooltip: View page owner, review interval, freshness status, and mark as reviewed
+  confluence:contentAction:
+    - key: clearfresh-page-action
+      resource: page-action-ui
+      render: native
+      resolver:
+        function: clearfresh-resolver
+      title: ClearFresh Review & Owner
+  trigger:
+    - key: clearfresh-page-updated
+      function: cf-page-updated-fn
+      events:
+        - avi:confluence:updated:page
+  scheduledTrigger:
+    - key: clearfresh-daily-reminders
+      function: cf-daily-reminders-fn
+      interval: day
+  function:
+    - key: clearfresh-resolver
+      handler: index.handler
+    - key: cf-page-updated-fn
+      handler: index.onPageUpdated
+    - key: cf-daily-reminders-fn
+      handler: index.onDailyReminderCheck
+resources:
+  - key: global-settings-ui
+    path: src/frontend/globalSettings.tsx
+  - key: space-dashboard-ui
+    path: src/frontend/spaceDashboard.tsx
+  - key: page-byline-ui
+    path: src/frontend/pageByline.tsx
+  - key: page-action-ui
+    path: src/frontend/pageAction.tsx
+permissions:
+  scopes:
+    - read:page:confluence
+    - read:space:confluence
+    - read:confluence-user
+    - read:confluence-content.summary
+    - write:confluence-content
+    - storage:app
+app:
+  licensing:
+    enabled: true
+  runtime:
+    name: nodejs24.x
+  id: ari:cloud:ecosystem::app/00000000-0000-0000-0000-000000000000
