@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Confluence Page Freshness, Owners &amp; Review Cycles</title>
+  <meta name="description" content="Prevent Confluence content decay with clear page owners, 30–365 day review cycles, deduplicated daily reminders, and one-click verification.">
+  <link rel="canonical" href="https://dayinportugal-coder.github.io/clearfresh-confluence/confluence-page-freshness-ownership.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Confluence Page Freshness, Owners &amp; Review Cycles">
+  <meta property="og:description" content="Stop Confluence content decay using page owners, 30–365 day review intervals, Space Health Scores, and cooldown-protected reminders.">
+  <meta property="og:url" content="https://dayinportugal-coder.github.io/clearfresh-confluence/confluence-page-freshness-ownership.html">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .breadcrumbs { font-size: 13px; color: var(--text-muted); margin-bottom: 18px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .breadcrumbs a { color: var(--text-secondary); }
+    .guide-meta { font-size: 13px; color: var(--text-muted); margin: -8px 0 24px; }
+    .faq-list { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+    .faq-item { border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; background: var(--surface, #fff); }
+    .faq-item summary { font-weight: 600; cursor: pointer; color: var(--text); }
+    .faq-item p { margin: 10px 0 0; color: var(--text-secondary); }
+    .related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 14px; }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Preventing Confluence Content Decay with Page Owners and Review Cycles",
+        "description": "Prevent Confluence content decay with clear page owners, 30–365 day review cycles, deduplicated daily reminders, and one-click verification.",
+        "author": { "@type": "Person", "name": "Pedro Carvalho" },
+        "publisher": { "@type": "Organization", "name": "Day in Portugal", "url": "https://dayinportugal-coder.github.io/" },
+        "datePublished": "2026-12-23",
+        "dateModified": "2026-12-23",
+        "mainEntityOfPage": "https://dayinportugal-coder.github.io/clearfresh-confluence/confluence-page-freshness-ownership.html"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Day in Portugal Hub", "item": "https://dayinportugal-coder.github.io/" },
+          { "@type": "ListItem", "position": 2, "name": "ClearFresh", "item": "https://dayinportugal-coder.github.io/clearfresh-confluence/" },
+          { "@type": "ListItem", "position": 3, "name": "Confluence Page Freshness, Owners & Review Cycles", "item": "https://dayinportugal-coder.github.io/clearfresh-confluence/confluence-page-freshness-ownership.html" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What happens when a Confluence page owner clicks Mark as Reviewed?",
+            "acceptedAnswer": { "@type": "Answer", "text": "ClearFresh records the reviewer, UTC timestamp, current Confluence page version, and an optional note, resets the next review date using UTC calendar arithmetic, and clears any pending reminder cooldown markers." }
+          },
+          {
+            "@type": "Question",
+            "name": "How do reminder cooldowns prevent notification spam?",
+            "acceptedAnswer": { "@type": "Answer", "text": "A daily Forge scheduled trigger groups Due Soon and Stale pages by owner and respects a configurable cooldown window (default 7 days) so owners are not pinged every single morning. When a page escalates from Due Soon to Stale, it notifies on the next day automatically." }
+          },
+          {
+            "@type": "Question",
+            "name": "How is the Confluence Space Health Score calculated?",
+            "acceptedAnswer": { "@type": "Answer", "text": "The Space Health Score is the percentage of tracked pages in that space whose current freshness status is Fresh (meaning their next review date is beyond the Due Soon warning window)." }
+          },
+          {
+            "@type": "Question",
+            "name": "How much does ClearFresh cost for Confluence Cloud?",
+            "acceptedAnswer": { "@type": "Answer", "text": "ClearFresh is free (€0) forever for 1–10 Confluence users. Paid tiers start at €1.20/user/month for 11–100 users (€1.00/user/month billed annually) and scale down to €0.35/user/month at 1,001+ users." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">CF</span>
+        <span>ClearFresh</span>
+        <span class="brand-sep">/</span>
+        <span class="brand-sub">for Confluence Cloud</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="index.html">Overview</a>
+        <a href="demo.html">Live Demo</a>
+        <a href="docs.html">Docs</a>
+        <a href="security.html">Security</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="support.html">Support</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="https://dayinportugal-coder.github.io/">Hub</a> &rsaquo;
+      <a href="index.html">ClearFresh</a> &rsaquo;
+      <span>Confluence Page Freshness, Owners &amp; Review Cycles</span>
+    </nav>
+
+    <span class="badge">Documentation Hygiene Guide</span>
+    <h1>Preventing Confluence Content Decay with Page Owners and Review Cycles</h1>
+    <p class="guide-meta">Updated December 23, 2026 &middot; By Pedro Carvalho (Day in Portugal) &middot; 5 min read</p>
+
+    <p class="lead">
+      When everyone owns the company wiki, nobody actually maintains it. Confluence content decay is rarely a writing problem—it is an ownership and reminder problem.
+    </p>
+
+    <h2>1. Why Heavy Approval Workflows Kill Wiki Adoption</h2>
+    <p>
+      Many teams react to outdated docs by installing multi-stage document control workflows with mandatory sign-off gates on every edit. For regulated QMS manuals that makes sense, but for everyday engineering runbooks and operational SOPs, heavy approval gates cause contributors to move their notes back into Slack or local docs.
+    </p>
+    <p>
+      What most B2B teams actually need is lightweight freshness hygiene: one named <strong>Page Owner</strong>, one clear <strong>Review Interval</strong>, a visible status badge in the Confluence page byline, and a <strong>one-click Mark as Reviewed</strong> button.
+    </p>
+
+    <h2>2. Designing a Review Cycle Your Team Will Actually Follow</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Setting</th>
+          <th>Recommended Default</th>
+          <th>Why It Works</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Review Intervals</strong></td>
+          <td><code>30</code>, <code>60</code>, <code>90</code>, <code>180</code>, or <code>365</code> days</td>
+          <td>Matches review frequency to how fast the process actually changes.</td>
+        </tr>
+        <tr>
+          <td><strong>Due Soon Window</strong></td>
+          <td><code>14</code> days before next review date</td>
+          <td>Gives owners two weeks to check a page before it turns <span class="lozenge stale">Stale</span>.</td>
+        </tr>
+        <tr>
+          <td><strong>Reminder Cooldown</strong></td>
+          <td><code>7</code> days between repeat nudges</td>
+          <td>Prevents inbox fatigue while still escalating automatically when a page crosses from <span class="lozenge due">Due Soon</span> to <span class="lozenge stale">Stale</span>.</td>
+        </tr>
+        <tr>
+          <td><strong>Verification Action</strong></td>
+          <td>1-click <strong>Mark as Reviewed</strong> + optional note</td>
+          <td>Records reviewer, UTC timestamp, and page version in seconds, resetting the next review date cleanly.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>3. Making Freshness Visible Where Readers Actually Look</h2>
+    <p>A freshness policy fails if readers have to open a separate dashboard to know whether a page is trustworthy. Putting the status right in the <strong>Confluence page byline</strong> fixes both sides of the loop:</p>
+    <ul>
+      <li><strong>Readers</strong> immediately see who owns the page, when it was last verified, and whether it is <span class="lozenge fresh">Fresh</span> or <span class="lozenge stale">Stale</span> before following an instruction.</li>
+      <li><strong>Owners</strong> can verify a page in one click without leaving the page—or handle five pages at once from the <strong>Space Freshness Audit</strong> sidebar.</li>
+    </ul>
+
+    <h2>4. Troubleshooting Common Adoption Snags</h2>
+    <ul>
+      <li><strong>"Owners rubber-stamp Mark as Reviewed without reading":</strong> Encourage a short optional review note (e.g., <em>"Verified AWS region &amp; Slack channel still current"</em>) on high-risk runbooks. Because ClearFresh logs the reviewer, timestamp, page version, and note, accountability stays visible.</li>
+      <li><strong>"Security blocked our previous wiki-audit add-on":</strong> Many marketplace apps copy Confluence page metadata to external SaaS databases. ClearFresh runs <strong>100% on Atlassian Forge</strong> with zero external servers and zero egress, storing schedules exclusively in Atlassian Forge Storage.</li>
+      <li><strong>"Managers want a single KPI per team":</strong> Use the <strong>Space Health Score (%)</strong>—the share of tracked pages currently Fresh—during monthly operations check-ins. Aim for 85%+ in active operational spaces rather than obsessing over 100%.</li>
+    </ul>
+
+    <div class="callout">
+      <strong>See the page byline and Space Audit together:</strong> test the <a href="demo.html">interactive ClearFresh demo</a> in your browser, or read our step-by-step cleanup playbook: <a href="audit-stale-confluence-pages-guide.html">How to Audit &amp; Clean Up Stale Confluence Pages</a>.
+    </div>
+
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-list">
+      <details class="faq-item" open>
+        <summary>What happens when a Confluence page owner clicks Mark as Reviewed?</summary>
+        <p>ClearFresh logs the reviewer, UTC timestamp, Confluence page version, and optional note, calculates the next review date using UTC calendar arithmetic, and clears any pending reminder cooldown markers.</p>
+      </details>
+      <details class="faq-item">
+        <summary>How do reminder cooldowns prevent notification spam?</summary>
+        <p>ClearFresh's daily Forge scheduled trigger groups Due Soon and Stale pages by owner and respects your cooldown window (default 7 days). Escalation from Due Soon to Stale notifies automatically on the next day.</p>
+      </details>
+      <details class="faq-item">
+        <summary>How is the Confluence Space Health Score calculated?</summary>
+        <p>It is the percentage of tracked pages in the space whose current status is Fresh (next review date beyond the Due Soon warning window).</p>
+      </details>
+      <details class="faq-item">
+        <summary>How much does ClearFresh cost for Confluence Cloud?</summary>
+        <p>Free (&euro;0) forever for 1&ndash;10 users. Paid plans start at &euro;1.20/user/month for 11&ndash;100 users (&euro;1.00/user/month annually) via Atlassian Marketplace.</p>
+      </details>
+    </div>
+
+    <h2>Related Resources</h2>
+    <div class="related-grid">
+      <div class="card">
+        <h3><a href="audit-stale-confluence-pages-guide.html">How to Audit &amp; Clean Up Stale Confluence Pages</a></h3>
+        <p>Step-by-step audit workflow, space triage rules, and CSV export for compliance.</p>
+      </div>
+      <div class="card">
+        <h3><a href="index.html">ClearFresh Overview &amp; Pricing (&euro;)</a></h3>
+        <p>100% Atlassian Forge, zero external servers, free up to 10 Confluence users.</p>
+      </div>
+      <div class="card">
+        <h3><a href="https://dayinportugal-coder.github.io/">Day in Portugal B2B App Hub</a></h3>
+        <p>Explore all 10 Jira, Confluence, monday.com, and Google Sheets apps.</p>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>ClearFresh for Confluence Cloud &middot; Built by Pedro Carvalho (Day in Portugal) &middot; 100% Atlassian Forge (Runs on Atlassian)</span>
+      <div class="footer-links">
+        <a href="index.html">Overview</a>
+        <a href="demo.html">Demo</a>
+        <a href="docs.html">Docs</a>
+        <a href="security.html">Security</a>
+        <a href="support.html">Support</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

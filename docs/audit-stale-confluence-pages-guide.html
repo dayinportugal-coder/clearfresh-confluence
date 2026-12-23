@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to Audit &amp; Clean Up Stale Confluence Pages</title>
+  <meta name="description" content="A practical step-by-step guide for Confluence admins to audit outdated SOPs and runbooks, calculate space health scores, and clean up stale pages.">
+  <link rel="canonical" href="https://dayinportugal-coder.github.io/clearfresh-confluence/audit-stale-confluence-pages-guide.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="How to Audit &amp; Clean Up Stale Confluence Pages">
+  <meta property="og:description" content="Step-by-step guide to auditing outdated SOPs and runbooks in Confluence Cloud, scoring space health, and exporting audit CSVs.">
+  <meta property="og:url" content="https://dayinportugal-coder.github.io/clearfresh-confluence/audit-stale-confluence-pages-guide.html">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .breadcrumbs { font-size: 13px; color: var(--text-muted); margin-bottom: 18px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .breadcrumbs a { color: var(--text-secondary); }
+    .guide-meta { font-size: 13px; color: var(--text-muted); margin: -8px 0 24px; }
+    .faq-list { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+    .faq-item { border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; background: var(--surface, #fff); }
+    .faq-item summary { font-weight: 600; cursor: pointer; color: var(--text); }
+    .faq-item p { margin: 10px 0 0; color: var(--text-secondary); }
+    .related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 14px; }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "How to Audit and Clean Up Stale Confluence Pages",
+        "description": "A practical step-by-step guide for Confluence admins to audit outdated SOPs and runbooks, calculate space health scores, and clean up stale pages.",
+        "author": { "@type": "Person", "name": "Pedro Carvalho" },
+        "publisher": { "@type": "Organization", "name": "Day in Portugal", "url": "https://dayinportugal-coder.github.io/" },
+        "datePublished": "2026-12-23",
+        "dateModified": "2026-12-23",
+        "mainEntityOfPage": "https://dayinportugal-coder.github.io/clearfresh-confluence/audit-stale-confluence-pages-guide.html"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Day in Portugal Hub", "item": "https://dayinportugal-coder.github.io/" },
+          { "@type": "ListItem", "position": 2, "name": "ClearFresh", "item": "https://dayinportugal-coder.github.io/clearfresh-confluence/" },
+          { "@type": "ListItem", "position": 3, "name": "How to Audit & Clean Up Stale Confluence Pages", "item": "https://dayinportugal-coder.github.io/clearfresh-confluence/audit-stale-confluence-pages-guide.html" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why isn't Confluence's Last Updated date enough to detect stale pages?",
+            "acceptedAnswer": { "@type": "Answer", "text": "A minor typo fix or label change resets the Last Updated date even if the procedure itself is two years out of date. Conversely, a stable HR policy may be completely accurate 180 days after its last edit. Explicit review intervals and recorded review checks solve both false positives and false negatives." }
+          },
+          {
+            "@type": "Question",
+            "name": "Which Confluence spaces should we audit first?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Start with operational spaces where outdated information causes immediate mistakes: incident runbooks, customer support SOPs, onboarding playbooks, and security or compliance documentation. Skip historical meeting notes and sprint retros—archive those instead of putting them on review schedules." }
+          },
+          {
+            "@type": "Question",
+            "name": "What review intervals work best for different Confluence page types?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Use 30 to 60 days for incident runbooks and deployment checklists, 90 days for product and engineering SOPs, and 180 to 365 days for company policies and reference architecture pages." }
+          },
+          {
+            "@type": "Question",
+            "name": "Can we export a Confluence freshness audit report for ISO 27001 or SOC 2 reviews?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. ClearFresh's Space Freshness Audit includes a one-click CSV export with formula-injection escaping, capturing page status, owner, review interval, and last review record." }
+          },
+          {
+            "@type": "Question",
+            "name": "Does ClearFresh send Confluence page content to external servers?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. ClearFresh runs 100% on Atlassian Forge with zero external servers and zero data egress; all ownership and review schedules stay inside encrypted Atlassian Forge Storage." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">CF</span>
+        <span>ClearFresh</span>
+        <span class="brand-sep">/</span>
+        <span class="brand-sub">for Confluence Cloud</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="index.html">Overview</a>
+        <a href="demo.html">Live Demo</a>
+        <a href="docs.html">Docs</a>
+        <a href="security.html">Security</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="support.html">Support</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="https://dayinportugal-coder.github.io/">Hub</a> &rsaquo;
+      <a href="index.html">ClearFresh</a> &rsaquo;
+      <span>How to Audit &amp; Clean Up Stale Confluence Pages</span>
+    </nav>
+
+    <span class="badge">Confluence Admin Guide</span>
+    <h1>How to Audit and Clean Up Stale Confluence Pages</h1>
+    <p class="guide-meta">Updated December 23, 2026 &middot; By Pedro Carvalho (Day in Portugal) &middot; 6 min read</p>
+
+    <p class="lead">
+      Every growing Confluence instance eventually hits the same trust problem: an engineer follows an incident runbook that references a retired service, or a new hire reads an onboarding checklist from two years ago. Once people stop trusting search results, they stop updating the wiki altogether.
+    </p>
+
+    <p>
+      The fix is not a once-a-year "wiki cleanup Friday" that nobody finishes. It is a repeatable space-by-space audit built around four clear page states: <span class="lozenge fresh">Fresh</span>, <span class="lozenge due">Due Soon</span>, <span class="lozenge stale">Stale</span>, and <span class="lozenge unassigned">Unassigned</span>.
+    </p>
+
+    <h2>1. Why "Last Updated" Alone Misleads Your Audit</h2>
+    <p>Many Confluence admins start by filtering pages not edited in 6 or 12 months. That catches some dead pages, but creates two blind spots:</p>
+    <ul>
+      <li><strong>False freshness:</strong> Fixing a broken link or adding a label resets the Last Updated date, making a two-year-old procedure look freshly verified.</li>
+      <li><strong>False staleness:</strong> A quarterly finance policy or annual security standard might not need edits for 180 days—it just needs an owner to confirm it is still accurate.</li>
+    </ul>
+    <p>Separating <em>last edited</em> from <em>last reviewed</em> lets you keep stable reference docs clean while catching fast-changing SOPs before they drift.</p>
+
+    <h2>2. Step-by-Step Stale Page Audit Workflow</h2>
+    <ol>
+      <li><strong>Pick high-impact spaces first:</strong> Start with Runbooks, Engineering Ops, Customer Support SOPs, and Compliance spaces. Do <em>not</em> put historical meeting notes, sprint retros, or project post-mortems on review intervals—archive those on a fixed retention rule instead.</li>
+      <li><strong>Assign owners and review cadences to active pages:</strong> Match the review interval to how fast the topic changes:
+        <ul>
+          <li><code>30</code>&ndash;<code>60</code> days: On-call runbooks, release checklists, incident response procedures.</li>
+          <li><code>90</code> days: Product specs, support macros, onboarding guides, internal SOPs.</li>
+          <li><code>180</code>&ndash;<code>365</code> days: HR policies, security baselines, architecture overviews.</li>
+        </ul>
+      </li>
+      <li><strong>Triage every Stale and Unassigned page into three buckets:</strong>
+        <ul>
+          <li><em>Still accurate</em> &rarr; click <strong>Mark as Reviewed</strong> (records reviewer, timestamp, page version, and optional note).</li>
+          <li><em>Needs edits</em> &rarr; assign the page owner to update and then verify.</li>
+          <li><em>Obsolete</em> &rarr; archive it in Confluence so it stops polluting search results.</li>
+        </ul>
+      </li>
+      <li><strong>Track your Space Health Score:</strong> Measure the percentage of tracked pages in each space that are currently <span class="lozenge fresh">Fresh</span>. A single Space Health Score per team makes documentation hygiene visible in monthly ops reviews without micromanaging individual authors.</li>
+      <li><strong>Export CSV evidence when needed:</strong> For ISO 27001, SOC 2, or internal quality audits, export the space freshness table to CSV with one click instead of maintaining a manual tracking sheet.</li>
+    </ol>
+
+    <h2>3. Comparing Confluence Audit Approaches</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Method</th>
+          <th>Detects Unreviewed Pages</th>
+          <th>Page Ownership</th>
+          <th>Bulk Review &amp; CSV</th>
+          <th>Ongoing Maintenance</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Manual Spreadsheet Inventory</strong></td>
+          <td>Only when manually checked</td>
+          <td>Drifts out of sync quickly</td>
+          <td>Manual copy/paste</td>
+          <td>High (usually abandoned)</td>
+        </tr>
+        <tr>
+          <td><strong>Native Confluence Page Tree / Analytics</strong></td>
+          <td>Last-edited &amp; views only</td>
+          <td>No native review cadence byline</td>
+          <td>No freshness CSV</td>
+          <td>Medium (manual chasing)</td>
+        </tr>
+        <tr>
+          <td><strong><a href="index.html">ClearFresh</a> Space Audit</strong></td>
+          <td>Explicit Fresh / Due Soon / Stale states</td>
+          <td>Native byline + Space Audit table</td>
+          <td>Bulk review + 1-click CSV export</td>
+          <td>Automated daily reminders with cooldowns</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>4. Troubleshooting Common Audit Blockers</h2>
+    <ul>
+      <li><strong>Orphaned pages when someone leaves the company:</strong> Filter the Space Freshness Audit by former owner, bulk-reassign to the current team lead, and set a 30-day review window so inherited pages get checked quickly.</li>
+      <li><strong>Reminder fatigue across large spaces:</strong> Never email owners once per page per day. Use a reminder cooldown (default 7 days) and group Due Soon and Stale pages by owner into a single daily summary.</li>
+      <li><strong>Too many Unassigned pages on day one:</strong> Do not try to assign 2,000 pages in one afternoon. Roll out one space per week and require new SOPs to set an owner when published.</li>
+    </ul>
+
+    <div class="callout">
+      <strong>Try a live Space Freshness Audit in your browser:</strong> open the <a href="demo.html">interactive ClearFresh demo</a> to filter Fresh/Due Soon/Stale/Unassigned pages, run bulk reviews, and download a sample audit CSV. Also read: <a href="confluence-page-freshness-ownership.html">Confluence Page Freshness, Owners &amp; Review Cycles</a>.
+    </div>
+
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-list">
+      <details class="faq-item" open>
+        <summary>Why isn't Confluence's Last Updated date enough to detect stale pages?</summary>
+        <p>Fixing a typo resets the Last Updated timestamp even if the SOP is two years out of date, while an accurate policy might not need edits for 180 days. Explicit review intervals and recorded review checks separate editing from verification.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Which Confluence spaces should we audit first?</summary>
+        <p>Start with high-risk operational spaces: incident runbooks, support SOPs, onboarding playbooks, and compliance docs. Leave historical meeting notes out of review cycles and archive them instead.</p>
+      </details>
+      <details class="faq-item">
+        <summary>What review intervals work best for different Confluence page types?</summary>
+        <p>30&ndash;60 days for on-call runbooks and release checklists, 90 days for team SOPs and onboarding, and 180&ndash;365 days for company policies and reference docs.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Can we export a Confluence freshness audit report for ISO 27001 or SOC 2 reviews?</summary>
+        <p>Yes. ClearFresh's Space Freshness Audit exports a spreadsheet-safe CSV with formula-injection escaping showing owner, status, review interval, and last review record.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Does ClearFresh send Confluence page content to external servers?</summary>
+        <p>No. ClearFresh runs 100% on Atlassian Forge with zero external servers and zero data egress. Free (&euro;0) for up to 10 Confluence users.</p>
+      </details>
+    </div>
+
+    <h2>Related Resources</h2>
+    <div class="related-grid">
+      <div class="card">
+        <h3><a href="confluence-page-freshness-ownership.html">Confluence Page Freshness, Owners &amp; Review Cycles</a></h3>
+        <p>How to set up lightweight ownership and deduplicated daily reminders without heavy bureaucracy.</p>
+      </div>
+      <div class="card">
+        <h3><a href="demo.html">Interactive ClearFresh Demo</a></h3>
+        <p>Explore the Page Byline, Space Health Score, bulk review actions, and CSV export.</p>
+      </div>
+      <div class="card">
+        <h3><a href="https://dayinportugal-coder.github.io/">Day in Portugal B2B App Hub</a></h3>
+        <p>Browse all Jira, Confluence, monday.com, and Google Sheets apps.</p>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>ClearFresh for Confluence Cloud &middot; Built by Pedro Carvalho (Day in Portugal) &middot; 100% Atlassian Forge (Runs on Atlassian)</span>
+      <div class="footer-links">
+        <a href="index.html">Overview</a>
+        <a href="demo.html">Demo</a>
+        <a href="docs.html">Docs</a>
+        <a href="security.html">Security</a>
+        <a href="support.html">Support</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
