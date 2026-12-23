@@ -1,3 +1,5 @@
 User-agent: *
 Allow: /
+
 Sitemap: https://dayinportugal-coder.github.io/clearfresh-confluence/sitemap.xml
+# AI & LLM discovery: https://dayinportugal-coder.github.io/clearfresh-confluence/llms.txt

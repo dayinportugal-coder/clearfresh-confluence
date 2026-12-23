@@ -1,0 +1,33 @@
+# ClearFresh for Confluence Cloud
+
+> Native Atlassian Forge app for Confluence Cloud that tracks documentation freshness, assigns page review owners and intervals (30/90/180/365 days), and sends daily stale-page reminder digests.
+
+## Overview
+- **Publisher:** Pedro Carvalho (Day in Portugal)
+- **Platform:** Confluence Cloud
+- **Pricing:** Free for <=10 users · €1.20/user/mo
+- **Website:** https://dayinportugal-coder.github.io/clearfresh-confluence/
+- **Product Suite Hub:** https://dayinportugal-coder.github.io/
+- **Support & Contact:** dayinportugal@gmail.com
+- **Last Updated:** 2026-12-23
+
+## Key Capabilities
+- Space-level freshness dashboard highlighting Fresh, Due Soon, and Stale Confluence pages.
+- Inline Confluence page byline badge with one-click 'Mark as Reviewed' verification.
+- Per-page review owner and custom review interval configuration (30, 90, 180, or 365 days).
+- Automated daily reminder digests and CSV export for compliance and knowledge-base audits.
+- 100% Atlassian Forge native — zero external servers or third-party data storage.
+
+## Pages & Documentation
+- [Interactive Live Demo — ClearFresh for Confluence Cloud](https://dayinportugal-coder.github.io/clearfresh-confluence/demo.html): Try ClearFresh live in your browser: Space Freshness Audit Dashboard, Confluence Page Byline, 1-Click Mark as Reviewed, Daily Reminder Digest, and CSV export.
+- [Documentation — ClearFresh for Confluence Cloud](https://dayinportugal-coder.github.io/clearfresh-confluence/docs.html): Native Atlassian Forge app for Confluence Cloud that tracks documentation freshness, assigns page review owners and intervals (30/90/180/365 days), and sends daily stale-page reminder digests.
+- [ClearFresh — Page Owners, Review Intervals & Stale Content Audit for Confluence Cloud](https://dayinportugal-coder.github.io/clearfresh-confluence/): Assign page owners, set review intervals (30–365 days), audit stale Confluence pages per space, send daily reminders, and mark pages reviewed in one click. 100% Atlassian Forge.
+- [Privacy Policy — ClearFresh for Confluence Cloud](https://dayinportugal-coder.github.io/clearfresh-confluence/privacy.html): Native Atlassian Forge app for Confluence Cloud that tracks documentation freshness, assigns page review owners and intervals (30/90/180/365 days), and sends daily stale-page reminder digests.
+- [Security & Architecture — ClearFresh for Confluence Cloud](https://dayinportugal-coder.github.io/clearfresh-confluence/security.html): Native Atlassian Forge app for Confluence Cloud that tracks documentation freshness, assigns page review owners and intervals (30/90/180/365 days), and sends daily stale-page reminder digests.
+- [Support — ClearFresh for Confluence Cloud](https://dayinportugal-coder.github.io/clearfresh-confluence/support.html): Native Atlassian Forge app for Confluence Cloud that tracks documentation freshness, assigns page review owners and intervals (30/90/180/365 days), and sends daily stale-page reminder digests.
+- [Terms of Service (EULA) — ClearFresh for Confluence Cloud](https://dayinportugal-coder.github.io/clearfresh-confluence/terms.html): Native Atlassian Forge app for Confluence Cloud that tracks documentation freshness, assigns page review owners and intervals (30/90/180/365 days), and sends daily stale-page reminder digests.
+
+## Frequently Asked Questions
+- **Does ClearFresh send Confluence page content to external servers?** No. ClearFresh is built natively on Atlassian Forge and stores only minimal freshness metadata inside Forge storage.
+- **Can I set different review intervals for different pages?** Yes. Each Confluence page can have its own review owner and review cycle (for example 30, 90, 180, or 365 days).
+- **How much does ClearFresh cost?** ClearFresh is free for up to 10 Confluence users and €1.20/user/month above 10 users.
