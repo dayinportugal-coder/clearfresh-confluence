@@ -61,10 +61,11 @@ permissions:
     - read:confluence-user
     - read:confluence-content.summary
     - write:confluence-content
+    - write:comment:confluence
     - storage:app
 app:
   licensing:
     enabled: true
   runtime:
     name: nodejs24.x
-  id: ari:cloud:ecosystem::app/00000000-0000-0000-0000-000000000000
+  id: ari:cloud:ecosystem::app/b14151b0-a551-4397-b6e5-5ce2f992d32f
