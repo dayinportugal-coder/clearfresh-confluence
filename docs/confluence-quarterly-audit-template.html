@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="google-site-verification" content="v2spxX30j-b6AgqfJEBOlAKYv5u5RGlog5oxNXusThg" />
+  <title>Quarterly Confluence Knowledge Base Audit Template</title>
+  <meta name="description" content="A copyable quarterly Confluence audit checklist and table, with stale-page triage rules and an owner escalation cadence for admins and ops leads.">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="Pedro Carvalho">
+  <link rel="canonical" href="https://dayinportugal-coder.github.io/clearfresh-confluence/confluence-quarterly-audit-template.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="ClearFresh for Confluence Cloud">
+  <meta property="og:title" content="Quarterly Confluence Knowledge Base Audit Template">
+  <meta property="og:description" content="A copyable quarterly Confluence audit checklist and table, with stale-page triage rules and an owner escalation cadence for admins and ops leads.">
+  <meta property="og:url" content="https://dayinportugal-coder.github.io/clearfresh-confluence/confluence-quarterly-audit-template.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Quarterly Confluence Knowledge Base Audit Template">
+  <meta name="twitter:description" content="A copyable quarterly Confluence audit checklist and table, with stale-page triage rules and an owner escalation cadence for admins and ops leads.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .breadcrumbs { font-size: 13px; color: var(--text-muted); margin-bottom: 18px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .breadcrumbs a { color: var(--text-secondary); }
+    .guide-meta { font-size: 13px; color: var(--text-muted); margin: -8px 0 24px; }
+    .faq-list { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+    .faq-item { border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; background: var(--bg, #fff); }
+    .faq-item summary { font-weight: 600; cursor: pointer; color: var(--text); }
+    .faq-item p { margin: 10px 0 0; color: var(--text-secondary); }
+    .related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 14px; }
+    .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .steps-list { padding-left: 22px; }
+    .steps-list li { margin-bottom: 10px; }
+    pre.template { background: var(--surface, #f7f8f9); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; overflow-x: auto; font-family: var(--mono, monospace); font-size: 13px; line-height: 1.55; }
+    .toc { background: var(--surface, #f7f8f9); border: 1px solid var(--border-subtle, #ebecf0); border-radius: 8px; padding: 12px 18px; font-size: 14px; margin: 0 0 28px; }
+    .toc ol { margin: 6px 0 0; padding-left: 20px; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Quarterly Confluence Knowledge Base Audit Checklist and Template",
+      "description": "A copyable quarterly Confluence audit checklist and table, with stale-page triage rules and an owner escalation cadence for admins and ops leads.",
+      "author": {
+        "@type": "Person",
+        "name": "Pedro Carvalho"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Day in Portugal",
+        "url": "https://dayinportugal-coder.github.io/",
+        "email": "mailto:dayinportugal@gmail.com"
+      },
+      "datePublished": "2026-12-24",
+      "dateModified": "2026-12-24",
+      "inLanguage": "en",
+      "mainEntityOfPage": "https://dayinportugal-coder.github.io/clearfresh-confluence/confluence-quarterly-audit-template.html"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Day in Portugal Hub",
+          "item": "https://dayinportugal-coder.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "ClearFresh",
+          "item": "https://dayinportugal-coder.github.io/clearfresh-confluence/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Quarterly Audit Template",
+          "item": "https://dayinportugal-coder.github.io/clearfresh-confluence/confluence-quarterly-audit-template.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How often should we audit our Confluence knowledge base?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A quarterly audit works well for most operational spaces. Pages that change often, such as incident runbooks, benefit from shorter review intervals of 30 to 90 days between audits."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What should we do with a stale Confluence page?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Decide whether to keep, update, merge, archive or delete it, and make sure it has a named owner. Pages that are still used but outdated should be updated by their owner."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Who should own the quarterly audit?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A Confluence admin or ops lead usually coordinates the audit, while each page owner fixes their own pages and each space owner handles escalations."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can we export audit data from ClearFresh?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. ClearFresh includes a CSV export for compliance and knowledge-base audits, with page owners, review intervals and freshness status."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is a good Space Health Score target?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The Space Health Score is the percentage of tracked pages that are currently Fresh. Many teams aim for a high share of Fresh pages in active operational spaces rather than a perfect score."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "name": "How to run a quarterly Confluence knowledge base audit",
+      "description": "A six-step quarterly audit for Confluence Cloud: scope, export, triage, assign owners, fix and close.",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Scope the audit",
+          "text": "List the operational spaces in scope, such as runbooks, policies, onboarding and support."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Export the current status",
+          "text": "Export freshness status per space or list pages with their last modified date."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Triage stale pages",
+          "text": "Give every Stale or Unassigned page one decision: Keep, Update, Merge, Archive or Delete."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "name": "Assign owners",
+          "text": "Assign a named owner to every page that stays in the knowledge base."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 5,
+          "name": "Fix the pages",
+          "text": "Owners update, merge or archive their pages and mark reviewed pages as reviewed."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 6,
+          "name": "Close and report",
+          "text": "Record the Space Health Score per space and open items, and share a summary with space owners."
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">CF</span>
+        <span>ClearFresh</span>
+        <span class="brand-sep">/</span>
+        <span class="brand-sub">for Confluence Cloud</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="index.html">Overview</a>
+        <a href="demo.html">Live Demo</a>
+        <a href="docs.html">Docs</a>
+        <a href="security.html">Security</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="support.html">Support</a>
+        <a class="nav-hub" href="https://dayinportugal-coder.github.io/">All Apps &nearr;</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="https://dayinportugal-coder.github.io/">Hub</a> &rsaquo;
+      <a href="index.html">ClearFresh</a> &rsaquo;
+      <span>Quarterly Audit Template</span>
+    </nav>
+
+    <span class="badge">Template</span>
+    <h1>Quarterly Confluence Knowledge Base Audit Checklist and Template</h1>
+    <p class="guide-meta">Updated December 24, 2026 &middot; By Pedro Carvalho (Day in Portugal) &middot; 6 min read</p>
+
+    <p class="lead">A quarterly audit keeps your Confluence knowledge base trustworthy without turning documentation into a full-time job. Copy the checklist and audit table below, apply the triage rules, and follow the escalation cadence so every stale page gets a decision.</p>
+
+    <h2>Quarterly Audit Checklist</h2>
+    <ol class="steps-list">
+      <li><strong>Week 1, scope:</strong> List the spaces in scope. Start with operational spaces (runbooks, policies, onboarding, support) rather than the whole site.</li>
+      <li><strong>Week 1, export:</strong> Export the current freshness status per space, for example with the ClearFresh CSV export, or list pages with their last modified date.</li>
+      <li><strong>Week 2, triage:</strong> Give every Stale or Unassigned page one decision: Keep, Update, Merge, Archive or Delete.</li>
+      <li><strong>Week 2, owners:</strong> Assign a named owner to every page that stays. Pages without an owner are the first to go stale again.</li>
+      <li><strong>Weeks 3&ndash;6, fix:</strong> Owners update, merge or archive their pages and mark reviewed pages as reviewed.</li>
+      <li><strong>Week 6, close:</strong> Record the Space Health Score per space and the number of open items, and share a short summary with space owners.</li>
+    </ol>
+
+    <h2>Copyable Quarterly Audit Table</h2>
+    <p>Copy this table into a Confluence page or spreadsheet. The rows are examples that show how to fill it in.</p>
+    <div class="table-scroll">
+    <table>
+      <thead><tr><th>Space</th><th>Page</th><th>Owner</th><th>Review interval (days)</th><th>Last reviewed</th><th>Status</th><th>Decision</th><th>Action owner</th><th>Due date</th></tr></thead>
+      <tbody>
+          <tr><td>OPS</td><td>Incident response runbook</td><td>Ops lead</td><td>90</td><td>2026-09-30</td><td>Stale</td><td>Update</td><td>Ops lead</td><td>2027-01-15</td></tr>
+          <tr><td>OPS</td><td>On-call escalation matrix</td><td>Ops lead</td><td>90</td><td>2026-12-01</td><td>Fresh</td><td>Keep</td><td>&mdash;</td><td>&mdash;</td></tr>
+          <tr><td>HR</td><td>Remote work policy</td><td>People team</td><td>365</td><td>2025-11-10</td><td>Stale</td><td>Update</td><td>People lead</td><td>2027-01-31</td></tr>
+          <tr><td>ENG</td><td>Legacy deploy notes (Jenkins)</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>Unassigned</td><td>Archive</td><td>Eng manager</td><td>2027-01-31</td></tr>
+          <tr><td>ENG</td><td>Service catalog overview</td><td>Platform team</td><td>180</td><td>2026-10-15</td><td>Due Soon</td><td>Keep</td><td>Platform lead</td><td>2027-01-10</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>Plain-text version to paste into a spreadsheet:</p>
+    <pre class="template">Space,Page,Owner,Review interval (days),Last reviewed,Status,Decision,Action owner,Due date
+OPS,Incident response runbook,Ops lead,90,2026-09-30,Stale,Update,Ops lead,2027-01-15
+HR,Remote work policy,People team,365,2025-11-10,Stale,Update,People lead,2027-01-31</pre>
+
+    <h2>Stale-Page Triage Rules</h2>
+    <div class="table-scroll">
+    <table>
+      <thead><tr><th>Decision</th><th>Use it when</th><th>What to do</th></tr></thead>
+      <tbody>
+          <tr><td><span class="lozenge fresh">Keep</span></td><td>The page is current and has an owner.</td><td>Confirm the review interval fits how fast the content changes.</td></tr>
+          <tr><td><span class="lozenge due">Update</span></td><td>The page is still used, but parts are outdated.</td><td>The owner updates it and marks it as reviewed.</td></tr>
+          <tr><td>Merge</td><td>Two or more pages cover the same topic.</td><td>Keep one canonical page and redirect readers from the others.</td></tr>
+          <tr><td><span class="lozenge stale">Archive</span></td><td>The page is no longer used but may be needed for reference or audit.</td><td>Archive it or move it to an archive space, and note why.</td></tr>
+          <tr><td>Delete</td><td>The page is empty, a duplicate draft, or clearly obsolete with no reference value.</td><td>Delete only after the space owner agrees.</td></tr>
+          <tr><td><span class="lozenge unassigned">Assign owner</span></td><td>The page has no owner.</td><td>Assign an owner before the next audit, whatever the other decision.</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h2>Owner Escalation Cadence</h2>
+    <div class="table-scroll">
+    <table>
+      <thead><tr><th>When</th><th>Who acts</th><th>Action</th></tr></thead>
+      <tbody>
+          <tr><td>Day 0</td><td>Confluence admin</td><td>Send each owner their list of stale and unassigned pages with due dates.</td></tr>
+          <tr><td>Day 14</td><td>Page owner</td><td>Complete updates or record a decision. Pages still open get a friendly reminder.</td></tr>
+          <tr><td>Day 28</td><td>Space owner</td><td>Review pages still open and reassign owners who have left or changed teams.</td></tr>
+          <tr><td>Day 42</td><td>Ops lead / admin</td><td>Close the audit, archive pages nobody claimed, and publish the Space Health Score.</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h2>Suggested Review Intervals by Content Type</h2>
+    <div class="table-scroll">
+    <table>
+      <thead><tr><th>Content type</th><th>Suggested interval</th></tr></thead>
+      <tbody>
+          <tr><td>Incident runbooks and on-call docs</td><td>30&ndash;90 days</td></tr>
+          <tr><td>Product and support procedures</td><td>90 days</td></tr>
+          <tr><td>Onboarding guides</td><td>180 days</td></tr>
+          <tr><td>HR, security and compliance policies</td><td>180&ndash;365 days</td></tr>
+          <tr><td>Reference material that rarely changes</td><td>365 days</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <div class="callout">
+      <strong>Automate the routine between audits:</strong> <a href="index.html">ClearFresh</a> tracks owners, review intervals and Fresh, Due Soon and Stale status all year, so the quarterly audit starts from a current list instead of a blank spreadsheet. It is free for up to 10 Confluence users, with paid plans from &euro;1.20 per user per month. See it in the <a href="demo.html">interactive demo</a>.
+    </div>
+
+
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-list">
+      <details class="faq-item" open>
+        <summary>How often should we audit our Confluence knowledge base?</summary>
+        <p>A quarterly audit works well for most operational spaces. Pages that change often, such as incident runbooks, benefit from shorter review intervals of 30 to 90 days between audits.</p>
+      </details>
+      <details class="faq-item">
+        <summary>What should we do with a stale Confluence page?</summary>
+        <p>Decide whether to keep, update, merge, archive or delete it, and make sure it has a named owner. Pages that are still used but outdated should be updated by their owner.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Who should own the quarterly audit?</summary>
+        <p>A Confluence admin or ops lead usually coordinates the audit, while each page owner fixes their own pages and each space owner handles escalations.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Can we export audit data from ClearFresh?</summary>
+        <p>Yes. ClearFresh includes a CSV export for compliance and knowledge-base audits, with page owners, review intervals and freshness status.</p>
+      </details>
+      <details class="faq-item">
+        <summary>What is a good Space Health Score target?</summary>
+        <p>The Space Health Score is the percentage of tracked pages that are currently Fresh. Many teams aim for a high share of Fresh pages in active operational spaces rather than a perfect score.</p>
+      </details>
+    </div>
+
+    <h2>Related Resources</h2>
+    <div class="related-grid">
+      <div class="card">
+        <h3><a href="index.html">ClearFresh Overview &amp; Pricing (&euro;)</a></h3>
+        <p>Page owners, review intervals, space freshness audits and daily reminders.</p>
+      </div>
+      <div class="card">
+        <h3><a href="demo.html">Interactive ClearFresh Demo</a></h3>
+        <p>Try the Space Freshness Dashboard with sample data.</p>
+      </div>
+      <div class="card">
+        <h3><a href="audit-stale-confluence-pages-guide.html">How to Audit &amp; Clean Up Stale Confluence Pages</a></h3>
+        <p>Step-by-step audit workflow for Confluence admins.</p>
+      </div>
+      <div class="card">
+        <h3><a href="confluence-page-freshness-ownership.html">Confluence Page Freshness, Owners &amp; Review Cycles</a></h3>
+        <p>Ownership and review cycles that prevent wiki decay.</p>
+      </div>
+      <div class="card">
+        <h3><a href="confluence-content-lifecycle-comparison.html">ClearFresh vs. Content Lifecycle &amp; Archiving Apps</a></h3>
+        <p>Compare freshness tracking with broader lifecycle suites.</p>
+      </div>
+      <div class="card">
+        <h3><a href="https://dayinportugal-coder.github.io/">Day in Portugal B2B App Hub</a></h3>
+        <p>All Jira, Confluence, monday.com and Google Sheets apps by Pedro Carvalho (Day in Portugal).</p>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>ClearFresh for Confluence Cloud &middot; Built by Pedro Carvalho (Day in Portugal) &middot; 100% Atlassian Forge (Runs on Atlassian)</span>
+      <div class="footer-links">
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="security.html">Security</a>
+        <a href="support.html">Support</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

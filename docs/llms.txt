@@ -9,7 +9,7 @@
 - **Website:** https://dayinportugal-coder.github.io/clearfresh-confluence/
 - **Product Suite Hub:** https://dayinportugal-coder.github.io/
 - **Support & Contact:** dayinportugal@gmail.com
-- **Last Updated:** 2026-12-23
+- **Last Updated:** 2026-12-24
 
 ## Key Capabilities
 - Space-level freshness dashboard highlighting Fresh, Due Soon, and Stale Confluence pages.
@@ -26,6 +26,10 @@
 - [Security & Architecture — ClearFresh for Confluence Cloud](https://dayinportugal-coder.github.io/clearfresh-confluence/security.html): Native Atlassian Forge app for Confluence Cloud that tracks documentation freshness, assigns page review owners and intervals (30/90/180/365 days), and sends daily stale-page reminder digests.
 - [Support — ClearFresh for Confluence Cloud](https://dayinportugal-coder.github.io/clearfresh-confluence/support.html): Native Atlassian Forge app for Confluence Cloud that tracks documentation freshness, assigns page review owners and intervals (30/90/180/365 days), and sends daily stale-page reminder digests.
 - [Terms of Service (EULA) — ClearFresh for Confluence Cloud](https://dayinportugal-coder.github.io/clearfresh-confluence/terms.html): Native Atlassian Forge app for Confluence Cloud that tracks documentation freshness, assigns page review owners and intervals (30/90/180/365 days), and sends daily stale-page reminder digests.
+
+## Guides & Templates (High-Intent)
+- [ClearFresh vs Confluence Lifecycle & Archiving Apps](https://dayinportugal-coder.github.io/clearfresh-confluence/confluence-content-lifecycle-comparison.html): Compare ClearFresh with heavier Confluence content lifecycle and archiving apps: freshness dashboards, owner reminders, Forge hosting and EUR pricing.
+- [Quarterly Confluence Knowledge Base Audit Template](https://dayinportugal-coder.github.io/clearfresh-confluence/confluence-quarterly-audit-template.html): A copyable quarterly Confluence audit checklist and table, with stale-page triage rules and an owner escalation cadence for admins and ops leads.
 
 ## Frequently Asked Questions
 - **Does ClearFresh send Confluence page content to external servers?** No. ClearFresh is built natively on Atlassian Forge and stores only minimal freshness metadata inside Forge storage.

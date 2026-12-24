@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="google-site-verification" content="v2spxX30j-b6AgqfJEBOlAKYv5u5RGlog5oxNXusThg" />
+  <title>ClearFresh vs Confluence Lifecycle &amp; Archiving Apps</title>
+  <meta name="description" content="Compare ClearFresh with heavier Confluence content lifecycle and archiving apps: freshness dashboards, owner reminders, Forge hosting and EUR pricing.">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="Pedro Carvalho">
+  <link rel="canonical" href="https://dayinportugal-coder.github.io/clearfresh-confluence/confluence-content-lifecycle-comparison.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="ClearFresh for Confluence Cloud">
+  <meta property="og:title" content="ClearFresh vs Confluence Lifecycle &amp; Archiving Apps">
+  <meta property="og:description" content="Compare ClearFresh with heavier Confluence content lifecycle and archiving apps: freshness dashboards, owner reminders, Forge hosting and EUR pricing.">
+  <meta property="og:url" content="https://dayinportugal-coder.github.io/clearfresh-confluence/confluence-content-lifecycle-comparison.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="ClearFresh vs Confluence Lifecycle &amp; Archiving Apps">
+  <meta name="twitter:description" content="Compare ClearFresh with heavier Confluence content lifecycle and archiving apps: freshness dashboards, owner reminders, Forge hosting and EUR pricing.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .breadcrumbs { font-size: 13px; color: var(--text-muted); margin-bottom: 18px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .breadcrumbs a { color: var(--text-secondary); }
+    .guide-meta { font-size: 13px; color: var(--text-muted); margin: -8px 0 24px; }
+    .faq-list { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+    .faq-item { border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; background: var(--bg, #fff); }
+    .faq-item summary { font-weight: 600; cursor: pointer; color: var(--text); }
+    .faq-item p { margin: 10px 0 0; color: var(--text-secondary); }
+    .related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 14px; }
+    .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .steps-list { padding-left: 22px; }
+    .steps-list li { margin-bottom: 10px; }
+    pre.template { background: var(--surface, #f7f8f9); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; overflow-x: auto; font-family: var(--mono, monospace); font-size: 13px; line-height: 1.55; }
+    .toc { background: var(--surface, #f7f8f9); border: 1px solid var(--border-subtle, #ebecf0); border-radius: 8px; padding: 12px 18px; font-size: 14px; margin: 0 0 28px; }
+    .toc ol { margin: 6px 0 0; padding-left: 20px; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "ClearFresh vs. Confluence Content Lifecycle and Archiving Apps",
+      "description": "Compare ClearFresh with heavier Confluence content lifecycle and archiving apps: freshness dashboards, owner reminders, Forge hosting and EUR pricing.",
+      "author": {
+        "@type": "Person",
+        "name": "Pedro Carvalho"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Day in Portugal",
+        "url": "https://dayinportugal-coder.github.io/",
+        "email": "mailto:dayinportugal@gmail.com"
+      },
+      "datePublished": "2026-12-24",
+      "dateModified": "2026-12-24",
+      "inLanguage": "en",
+      "mainEntityOfPage": "https://dayinportugal-coder.github.io/clearfresh-confluence/confluence-content-lifecycle-comparison.html"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Day in Portugal Hub",
+          "item": "https://dayinportugal-coder.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "ClearFresh",
+          "item": "https://dayinportugal-coder.github.io/clearfresh-confluence/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Content Lifecycle Comparison",
+          "item": "https://dayinportugal-coder.github.io/clearfresh-confluence/confluence-content-lifecycle-comparison.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is ClearFresh a Confluence archiving app?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. ClearFresh focuses on keeping active pages current: it assigns page owners and review intervals, shows Fresh, Due Soon and Stale status per space, and sends daily reminder digests. It also exports CSV for audits, which helps you decide what to archive."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does ClearFresh send Confluence data to external servers?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. ClearFresh runs 100% on Atlassian Forge and stores freshness metadata in Atlassian Forge Storage, with zero external servers."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much does ClearFresh cost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ClearFresh is free for 1 to 10 Confluence users. From 11 to 100 users it costs €1.20 per user per month, falling to €0.35 per user per month for 1,001 or more users. Prices are in euros."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I compare ClearFresh with another app before buying?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Use the checklist on this page: accountability, data storage location, permission scopes, ease of confirming a review, price for your user tier, and trial options. Try the interactive demo with one real space."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How are owners reminded about stale pages?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A daily Forge scheduled trigger groups Due Soon and Stale pages by owner and respects a reminder cooldown, so owners are not notified every day."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "name": "How to compare Confluence content lifecycle apps",
+      "description": "Six checks before choosing between a freshness tracker and a broader lifecycle or archiving suite.",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Check accountability",
+          "text": "Does it assign accountability? Pages only get updated when one named person is reminded."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Check data storage",
+          "text": "Ask whether page metadata or content leaves Atlassian infrastructure."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Check permissions",
+          "text": "Fewer scopes are easier to approve in a security review."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "name": "Check ease of review",
+          "text": "If confirming a review takes more than a click, owners tend to ignore reminders."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 5,
+          "name": "Compare price for your tier",
+          "text": "Compare the price for your exact user tier, in the same currency."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 6,
+          "name": "Run a trial",
+          "text": "Test with one real space before rolling out to the whole site."
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">CF</span>
+        <span>ClearFresh</span>
+        <span class="brand-sep">/</span>
+        <span class="brand-sub">for Confluence Cloud</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="index.html">Overview</a>
+        <a href="demo.html">Live Demo</a>
+        <a href="docs.html">Docs</a>
+        <a href="security.html">Security</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="support.html">Support</a>
+        <a class="nav-hub" href="https://dayinportugal-coder.github.io/">All Apps &nearr;</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="https://dayinportugal-coder.github.io/">Hub</a> &rsaquo;
+      <a href="index.html">ClearFresh</a> &rsaquo;
+      <span>Content Lifecycle Comparison</span>
+    </nav>
+
+    <span class="badge">Comparison Guide</span>
+    <h1>ClearFresh vs. Confluence Content Lifecycle and Archiving Apps</h1>
+    <p class="guide-meta">Updated December 24, 2026 &middot; By Pedro Carvalho (Day in Portugal) &middot; 6 min read</p>
+
+    <p class="lead">If your problem is outdated Confluence pages, you can choose between a lightweight freshness tracker and a broader content lifecycle or archiving suite. This comparison explains where each approach fits, what to check before you buy, and how ClearFresh is priced in euros.</p>
+
+    <h2>Two Different Jobs: Keeping Pages Current vs. Retiring Them</h2>
+    <p>Confluence admins usually search for a "content lifecycle" app for one of two reasons:</p>
+    <ul>
+      <li><strong>Content is going stale.</strong> Runbooks, policies and onboarding pages are still in use, but nobody knows whether they are still correct or who is responsible for them.</li>
+      <li><strong>Content is piling up.</strong> Old project spaces and abandoned pages clutter search results, and someone wants to archive or delete them in bulk.</li>
+    </ul>
+    <p>ClearFresh is built for the first job. It tracks freshness per page, assigns a review owner and a review interval, and reminds owners before and after a page becomes stale. Archiving suites focus on the second job. Many teams need both, but buying an archiving tool to fix stale documentation usually leaves the ownership problem unsolved.</p>
+
+    <h2>Comparison: ClearFresh vs. Manual Tracking vs. Lifecycle Suites</h2>
+    <div class="table-scroll">
+    <table>
+      <thead><tr><th>Capability</th><th>Manual (labels, spreadsheets)</th><th>ClearFresh</th><th>Broad lifecycle / archiving suites</th></tr></thead>
+      <tbody>
+          <tr><td>Space freshness overview</td><td>Built by hand in a spreadsheet</td><td>Space Freshness Dashboard with Fresh, Due Soon and Stale status</td><td>Varies by product; check the feature list</td></tr>
+          <tr><td>Named page owner</td><td>Often missing or a free-text field</td><td>Per-page review owner</td><td>Varies by product</td></tr>
+          <tr><td>Review intervals</td><td>Tracked manually</td><td>30, 60, 90, 180 or 365 days per page</td><td>Varies by product</td></tr>
+          <tr><td>Owner reminders</td><td>Manual chasing by the admin</td><td>Daily reminder digest with cooldown</td><td>Varies by product</td></tr>
+          <tr><td>Confirm a review</td><td>Edit the spreadsheet</td><td>One-click Mark as Reviewed in the page byline</td><td>Varies by product</td></tr>
+          <tr><td>Bulk archive or delete</td><td>Manual</td><td>Not the focus; CSV export supports audit decisions</td><td>Usually the core feature</td></tr>
+          <tr><td>Hosting</td><td>Inside Confluence / your files</td><td>100% Atlassian Forge, zero external servers</td><td>Depends on the vendor; ask about data egress</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p style="font-size: 13px; color: var(--text-muted);">Capabilities of third-party suites differ between vendors and change over time. Check each vendor's current Marketplace listing before you decide.</p>
+
+    <h2>What to Check Before Choosing a Lifecycle App</h2>
+    <ol class="steps-list">
+      <li><strong>Does it assign accountability?</strong> A dashboard that lists old pages is useful, but pages only get updated when one named person is reminded.</li>
+      <li><strong>Where is the data stored?</strong> Ask whether page metadata or content leaves Atlassian infrastructure. Apps that run on Atlassian Forge and declare no external egress keep data inside Atlassian Cloud.</li>
+      <li><strong>How many permissions does it request?</strong> Fewer scopes are easier to approve in a security review.</li>
+      <li><strong>Will owners actually use it?</strong> If confirming a review takes more than a click, owners tend to ignore reminders.</li>
+      <li><strong>What does it cost for your user tier?</strong> Atlassian Marketplace prices scale by user count. Compare the price for your exact tier, in the same currency.</li>
+      <li><strong>Can you trial it?</strong> Test with one real space before rolling out to the whole site.</li>
+    </ol>
+
+    <h2>Runs on Atlassian: Why Architecture Matters for Security Reviews</h2>
+    <p>ClearFresh is built natively on <strong>Atlassian Forge</strong>. Freshness metadata such as owners, intervals and review timestamps is stored in Atlassian Forge Storage, and there are no external servers. For compliance and security teams, this removes a third-party data processor from the review. You can read the details on the <a href="security.html">ClearFresh security page</a>.</p>
+
+    <h2>ClearFresh Pricing in Euros (&euro;)</h2>
+    <div class="table-scroll">
+    <table>
+      <thead><tr><th>Confluence user tier</th><th>Monthly price</th><th>Annual equivalent</th></tr></thead>
+      <tbody>
+          <tr><td>1&ndash;10 users</td><td><strong>&euro;0 (Free)</strong></td><td>&euro;0 / year</td></tr>
+          <tr><td>11&ndash;100 users</td><td><strong>&euro;1.20</strong> / user / month</td><td>&euro;1.00 / user / month</td></tr>
+          <tr><td>101&ndash;250 users</td><td><strong>&euro;0.90</strong> / user / month</td><td>&euro;0.75 / user / month</td></tr>
+          <tr><td>251&ndash;1,000 users</td><td><strong>&euro;0.55</strong> / user / month</td><td>&euro;0.46 / user / month</td></tr>
+          <tr><td>1,001+ users</td><td><strong>&euro;0.35</strong> / user / month</td><td>&euro;0.29 / user / month</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p style="font-size: 13px; color: var(--text-muted);">Prices in euros (&euro;), billed through Atlassian Marketplace. We do not quote competitor prices here because they change and depend on tier and billing period; check each vendor's current listing.</p>
+
+    <div class="callout">
+      <strong>Try before you decide:</strong> open the <a href="demo.html">interactive ClearFresh demo</a> to see the Space Freshness Dashboard, the page byline badge and the daily reminder digest with sample data.
+    </div>
+
+    <h2>When ClearFresh Is the Right Fit</h2>
+    <ul>
+      <li>Your pages are still needed, but readers cannot tell whether they are current.</li>
+      <li>You want one accountable owner per page and automatic reminders instead of manual chasing.</li>
+      <li>Your security team prefers apps that run entirely on Atlassian.</li>
+      <li>You want predictable pricing in euros, free for teams of up to 10 users.</li>
+    </ul>
+    <p>If your main goal is bulk archiving of abandoned spaces, evaluate a dedicated archiving tool for that task and use ClearFresh to keep the pages you keep under review.</p>
+
+
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-list">
+      <details class="faq-item" open>
+        <summary>Is ClearFresh a Confluence archiving app?</summary>
+        <p>No. ClearFresh focuses on keeping active pages current: it assigns page owners and review intervals, shows Fresh, Due Soon and Stale status per space, and sends daily reminder digests. It also exports CSV for audits, which helps you decide what to archive.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Does ClearFresh send Confluence data to external servers?</summary>
+        <p>No. ClearFresh runs 100% on Atlassian Forge and stores freshness metadata in Atlassian Forge Storage, with zero external servers.</p>
+      </details>
+      <details class="faq-item">
+        <summary>How much does ClearFresh cost?</summary>
+        <p>ClearFresh is free for 1 to 10 Confluence users. From 11 to 100 users it costs €1.20 per user per month, falling to €0.35 per user per month for 1,001 or more users. Prices are in euros.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Can I compare ClearFresh with another app before buying?</summary>
+        <p>Yes. Use the checklist on this page: accountability, data storage location, permission scopes, ease of confirming a review, price for your user tier, and trial options. Try the interactive demo with one real space.</p>
+      </details>
+      <details class="faq-item">
+        <summary>How are owners reminded about stale pages?</summary>
+        <p>A daily Forge scheduled trigger groups Due Soon and Stale pages by owner and respects a reminder cooldown, so owners are not notified every day.</p>
+      </details>
+    </div>
+
+    <h2>Related Resources</h2>
+    <div class="related-grid">
+      <div class="card">
+        <h3><a href="index.html">ClearFresh Overview &amp; Pricing (&euro;)</a></h3>
+        <p>Page owners, review intervals, space freshness audits and daily reminders.</p>
+      </div>
+      <div class="card">
+        <h3><a href="demo.html">Interactive ClearFresh Demo</a></h3>
+        <p>Try the dashboard, byline badge and reminder digest in your browser.</p>
+      </div>
+      <div class="card">
+        <h3><a href="audit-stale-confluence-pages-guide.html">How to Audit &amp; Clean Up Stale Confluence Pages</a></h3>
+        <p>Step-by-step audit workflow and space triage rules.</p>
+      </div>
+      <div class="card">
+        <h3><a href="confluence-page-freshness-ownership.html">Confluence Page Freshness, Owners &amp; Review Cycles</a></h3>
+        <p>Stop wiki decay with explicit owners and review cycles.</p>
+      </div>
+      <div class="card">
+        <h3><a href="confluence-quarterly-audit-template.html">Quarterly Confluence Knowledge Base Audit Template</a></h3>
+        <p>Copyable audit table, stale-page triage rules and escalation cadence.</p>
+      </div>
+      <div class="card">
+        <h3><a href="https://dayinportugal-coder.github.io/">Day in Portugal B2B App Hub</a></h3>
+        <p>All Jira, Confluence, monday.com and Google Sheets apps by Pedro Carvalho (Day in Portugal).</p>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>ClearFresh for Confluence Cloud &middot; Built by Pedro Carvalho (Day in Portugal) &middot; 100% Atlassian Forge (Runs on Atlassian)</span>
+      <div class="footer-links">
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="security.html">Security</a>
+        <a href="support.html">Support</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
